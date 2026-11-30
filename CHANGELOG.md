@@ -7,6 +7,15 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.17.1 — 30 Nov 2026
+**Ficha do exercício com o mesmo estilo de vidro do resto da app**, em vez do fundo preto:
+- **Fundo:** o mesmo azul de água do ecrã inicial.
+- **Topo:** o nome, os músculos e as séries ficam num cartão de vidro em destaque.
+- **Secções:** cartões translúcidos, com um ícone ao lado de cada título.
+- **Cores por secção:** Erros a evitar a vermelho (✕), Atenção a amarelo (!), Benefícios a verde (✓).
+- **Como fazer:** passos numerados em círculos.
+- **Vídeo e mapa de músculos:** com borda de vidro.
+
 ## v1.17.0 — 30 Nov 2026
 **Músculos trabalhados com o boneco real dos vídeos MoveKit**, em vez do mapa desenhado:
 - Cada ficha mostra o boneco de frente e de costas, com o músculo principal a vermelho e os que ajudam a rosa, para os 21 exercícios.

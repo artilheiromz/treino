@@ -362,6 +362,41 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .exbox h3{margin:0 0 8px;font-size:15px}.exbox ol,.exbox ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
 .exbox.warn{border-color:rgba(255,210,122,.4)}
 .exnav{max-width:420px;margin:18px auto 0;display:flex;justify-content:space-between}
+/* ===== Ficha do exercício com o tema vidro (v1.17.1): fundo de água azul, cartões translúcidos, cor por secção ===== */
+.cartao.exov{background-color:#052b45;background-image:
+  radial-gradient(120% 45% at 10% 0%,#22b8dc 0%,rgba(34,184,220,0) 60%),
+  radial-gradient(90% 40% at 100% 35%,#2f62ff 0%,rgba(47,98,255,0) 62%),
+  radial-gradient(100% 45% at 0% 100%,#10c9a8 0%,rgba(16,201,168,0) 58%),
+  radial-gradient(80% 40% at 95% 100%,#5b46e8 0%,rgba(91,70,232,0) 60%)}
+.exov .exvid,.exov .exfig .real{border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 36px rgba(2,16,30,.35)}
+.exov .exhead{max-width:420px;margin:14px auto 0;padding:16px 18px 18px;border-radius:26px;text-align:center;
+  background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 36px rgba(2,16,30,.3)}
+.exov .exhead .eyebrow{color:var(--accent)}
+.exov .exhead .ct{font:700 28px/1.12 var(--display);margin-top:4px}
+.exov .mchip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.exov .mchip.m{background:rgba(255,90,46,.28);border-color:rgba(255,150,120,.65);color:#fff}
+.exov .exset{margin:14px auto 0;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);max-width:260px}
+.exov .exset b{font-size:22px}.exov .exset span{color:rgba(255,255,255,.82)}
+.exov .exbox{padding:16px 18px;border-radius:24px;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow)}
+.exov .exbox h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.exic{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.exic svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.exov .exbox.err{background:linear-gradient(160deg,rgba(255,120,95,.24),rgba(255,120,95,.1));border-color:rgba(255,170,150,.5)}
+.exov .exbox.warn{background:linear-gradient(160deg,rgba(255,200,95,.24),rgba(255,200,95,.1));border-color:rgba(255,220,150,.55)}
+.exov .exbox.ben{background:linear-gradient(160deg,rgba(110,255,185,.2),rgba(110,255,185,.08));border-color:rgba(160,255,205,.5)}
+.exov .exbox ul{list-style:none;padding-left:0}
+.exov .exbox ul li{position:relative;padding-left:26px}
+.exov .exbox ul li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75)}
+.exov .exbox.err ul li::before{content:"✕";width:auto;height:auto;background:none;top:0;left:3px;color:#ffb3a3;font-weight:800;font-size:14px}
+.exov .exbox.warn ul li::before{content:"!";width:18px;height:18px;top:.1em;left:0;border-radius:50%;background:rgba(255,210,122,.3);color:#ffd27a;font:800 12px/18px var(--body);text-align:center}
+.exov .exbox.ben ul li::before{content:"✓";width:auto;height:auto;background:none;top:0;left:3px;color:#9dffc4;font-weight:800;font-size:15px}
+.exov ol.passos{list-style:none;padding-left:0;counter-reset:p;gap:10px}
+.exov ol.passos li{counter-increment:p;position:relative;padding-left:38px;min-height:26px}
+.exov ol.passos li::before{content:counter(p);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);font:700 13px/1 var(--body);color:#fff}
+.exov .mmimg{border:1px solid rgba(255,255,255,.45)}
+.exov .mleg{color:#fff}
+.exov .exnav .linkbtn{padding:10px 18px;font-weight:700}
 .fig .ol{fill:#0a1c2e;stroke:#0a1c2e;stroke-width:4;stroke-linejoin:round}
 .fig .bd{fill:#eef3f6}.fig .bf{fill:#93a5b2}
 .fig .mu{fill:#ff5a2e}.fig .mu2{fill:#ffb08a;opacity:.85}
@@ -434,7 +469,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.17.0"; // ver CHANGELOG.md
+const VERSAO = "1.17.1"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1466,6 +1501,15 @@ function ligarGin(el,d,g){
   const lista=[g.aquec,...g.ex.map(x=>x[0])];
   el.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>abrirEx(b.dataset.ex,lista,g));
 }
+/* Ícones das secções da ficha (v1.17.1) */
+const exI=(d,c)=>`<i class="exic" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></i>`;
+const EXIC={
+  musc:exI('<circle cx="12" cy="4.6" r="2.4"/><path d="M7 9.5h10M12 9v6M12 15l-3.5 6M12 15l3.5 6M7 9.5l-2 4M17 9.5l2 4"/>',"#b8f6ff"),
+  passos:exI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',"#c9d6ff"),
+  erro:exI('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',"#ffb3a3"),
+  aviso:exI('<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',"#ffd27a"),
+  ben:exI('<circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.8 2.8 5.6-6"/>',"#9dffc4"),
+  equip:exI('<path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/>',"#e4dbff")};
 function abrirEx(id,lista,g){
   const e=EX[id], mk=EX_MK[id], ov=document.getElementById("cartao"), i=lista?lista.indexOf(id):-1;
   const h=historicoEx(id), rec=h.length?Math.max(...h.map(x=>x.max)):null, ult=h[h.length-1];
@@ -1477,18 +1521,18 @@ function abrirEx(id,lista,g){
     <div class="rstrip">${[0,.5,1].map((f,i)=>`<div class="rf" data-i="${i}">${svgReal(id,110,false,f===1?REAL[id].r:f===.5?REAL[id].r/2:0)}<span>${i+1} · ${["Início","Meio","Fim"][i]}</span></div>`).join("")}</div>`
     :`<div class="exfig" data-mid="${id}">${svgEx(id,340,true)}</div>
     <div class="exfase" aria-live="off"></div>`}
-    <div class="eyebrow" style="text-align:center;margin-top:8px">${g?`Treino ${g.id} · ${i<1?"aquecimento":"exercício "+i+" de "+(lista.length-1)}`:"Exercício"}</div>
-    <div class="ct" style="text-align:center">${esc(e.nome)}</div>
+    <div class="exhead"><div class="eyebrow">${g?`Treino ${g.id} · ${i<1?"aquecimento":"exercício "+i+" de "+(lista.length-1)}`:"Exercício"}</div>
+    <div class="ct">${esc(e.nome)}</div>
     <div class="mchips"><span class="mchip m">${esc(e.musc)}</span>${e.sec?`<span class="mchip">${esc(e.sec)}</span>`:""}</div>
-    ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}
-    ${REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
-    <div class="exbox"><h3>Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${mapaMusc(id)}</div>
+    ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}</div>
+    ${REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>${EXIC.musc}Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
+    <div class="exbox"><h3>${EXIC.musc}Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${mapaMusc(id)}</div>
       <div class="mleg"><span><i class="lp"></i>principal</span><span><i class="ls"></i>ajuda</span></div></div>
-    <div class="exbox"><h3>Como fazer</h3><ol>${(mk?mk.passos:e.passos).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
-    ${mk?`<div class="exbox warn"><h3>Erros a evitar</h3><ul>${mk.erros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
-    <div class="exbox warn"><h3>${mk?"Atenção, no teu caso":"Atenção"}</h3><ul>${e.cuidado.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
-    ${mk?`<div class="exbox"><h3>Benefícios</h3><ul>${mk.benef.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
-    <div class="exbox"><h3>Equipamento</h3><div class="ink2">${esc(e.equip)}</div>
+    <div class="exbox"><h3>${EXIC.passos}Como fazer</h3><ol class="passos">${(mk?mk.passos:e.passos).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
+    ${mk?`<div class="exbox err"><h3>${EXIC.erro}Erros a evitar</h3><ul>${mk.erros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
+    <div class="exbox warn"><h3>${EXIC.aviso}${mk?"Atenção, no teu caso":"Atenção"}</h3><ul>${e.cuidado.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    ${mk?`<div class="exbox ben"><h3>${EXIC.ben}Benefícios</h3><ul>${mk.benef.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
+    <div class="exbox"><h3>${EXIC.equip}Equipamento</h3><div class="ink2">${esc(e.equip)}</div>
       ${e.cardio||e.tempo?"":`<div class="muted sm" style="margin-top:6px">${ult?`Última vez: ${kgF(ult.max)} kg (${curto(ult.data)})${rec>ult.max?` · recorde ${kgF(rec)} kg`:""}`:"Ainda sem carga registada. Começa leve."}</div>`}</div>
     ${lista&&lista.length>1?`<div class="exnav"><button class="linkbtn" id="exAnt" ${i<=0?"disabled":""}>‹ Anterior</button><button class="linkbtn" id="exSeg" ${i>=lista.length-1?"disabled":""}>Seguinte ›</button></div>`:""}`;
   ov.hidden=false; document.body.style.overflow="hidden"; ov.scrollTop=0;
