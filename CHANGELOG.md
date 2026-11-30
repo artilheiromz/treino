@@ -7,6 +7,17 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.16.1 — 30 Nov 2026
+**Fichas dos exercícios mais detalhadas**, com os textos do MoveKit traduzidos para português:
+- **Como fazer:** 6 passos detalhados por exercício.
+- **Erros a evitar** (secção nova): os 4 erros mais comuns de cada exercício e o que cada um provoca.
+- **Atenção, no teu caso:** os cuidados pessoais que já lá estavam continuam, como os joelhos, a lombar e começar leve.
+- **Benefícios** (secção nova).
+- **Ajustes:**
+  - Passadeira: usar as barras só para equilíbrio.
+  - Rosca: um braço de cada vez.
+  - Bicicleta: no aquecimento, um ritmo em que ainda consegues falar.
+
 ## v1.16.0 — 30 Nov 2026
 **Vídeos 3D reais em todos os exercícios do ginásio**, a partir do MoveKit Complete Pack comprado pelo Bruno (licença MK-LIC-92ZEK-6JVZF-N8RQR).
 - **Ficha de cada exercício:**
