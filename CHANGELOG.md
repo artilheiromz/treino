@@ -7,6 +7,13 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.17.0 — 30 Nov 2026
+**Músculos trabalhados com o boneco real dos vídeos MoveKit**, em vez do mapa desenhado:
+- Cada ficha mostra o boneco de frente e de costas, com o músculo principal a vermelho e os que ajudam a rosa, para os 21 exercícios.
+- A frente vem de um vídeo com o boneco parado de pé. As costas vêm do vídeo de encolhimento na Smith, sem a máquina e a barra.
+- O vermelho original dos vídeos foi retirado e os músculos de cada exercício foram pintados por cima, mantendo as linhas do corpo visíveis.
+- As imagens ficam encriptadas em `media/<id>.m`, como os vídeos. Se alguma faltar, aparece o mapa desenhado antigo.
+
 ## v1.16.1 — 30 Nov 2026
 **Fichas dos exercícios mais detalhadas**, com os textos do MoveKit traduzidos para português:
 - **Como fazer:** 6 passos detalhados por exercício.

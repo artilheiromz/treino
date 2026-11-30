@@ -378,6 +378,11 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .mapa .ml{fill:rgba(255,255,255,.6);font-size:10px;text-anchor:middle}
 .mleg{display:flex;justify-content:center;gap:16px;font-size:13px;color:rgba(255,255,255,.8);margin-top:6px}.mleg span{display:inline-flex;align-items:center;gap:6px}
 .mleg i{width:12px;height:12px;border-radius:50%;display:inline-block}.mleg .lp{background:#ff5a2e}.mleg .ls{background:#ffb08a}
+.mmapa{display:flex;justify-content:center}
+.mmimg{width:100%;max-width:340px;border-radius:18px;overflow:hidden;background:#f4f4f4;box-shadow:0 6px 22px rgba(0,0,0,.22)}
+.mmimg img{display:block;width:100%;height:auto;aspect-ratio:431/560}
+.mmlab{display:flex;justify-content:space-around;padding:4px 0 8px;font-size:12px;font-weight:600;color:#7a7f86;text-transform:uppercase;letter-spacing:.06em}
+.mmreal .mleg .lp{background:#e22e26}.mmreal .mleg .ls{background:#f4967f}
 .real{display:block}
 .real .rln{stroke:#6f6f6f;stroke-width:1.1;stroke-linejoin:round}
 .real .rdt{fill:none;stroke:#8a8a8a;stroke-width:1.1;stroke-linecap:round}
@@ -429,7 +434,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.16.1"; // ver CHANGELOG.md
+const VERSAO = "1.17.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1477,7 +1482,7 @@ function abrirEx(id,lista,g){
     <div class="mchips"><span class="mchip m">${esc(e.musc)}</span>${e.sec?`<span class="mchip">${esc(e.sec)}</span>`:""}</div>
     ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}
     ${REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
-    <div class="exbox"><h3>Músculos trabalhados</h3><div style="display:flex;justify-content:center">${mapaMusc(id)}</div>
+    <div class="exbox"><h3>Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${mapaMusc(id)}</div>
       <div class="mleg"><span><i class="lp"></i>principal</span><span><i class="ls"></i>ajuda</span></div></div>
     <div class="exbox"><h3>Como fazer</h3><ol>${(mk?mk.passos:e.passos).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
     ${mk?`<div class="exbox warn"><h3>Erros a evitar</h3><ul>${mk.erros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
@@ -1487,7 +1492,7 @@ function abrirEx(id,lista,g){
       ${e.cardio||e.tempo?"":`<div class="muted sm" style="margin-top:6px">${ult?`Última vez: ${kgF(ult.max)} kg (${curto(ult.data)})${rec>ult.max?` · recorde ${kgF(rec)} kg`:""}`:"Ainda sem carga registada. Começa leve."}</div>`}</div>
     ${lista&&lista.length>1?`<div class="exnav"><button class="linkbtn" id="exAnt" ${i<=0?"disabled":""}>‹ Anterior</button><button class="linkbtn" id="exSeg" ${i>=lista.length-1?"disabled":""}>Seguinte ›</button></div>`:""}`;
   ov.hidden=false; document.body.style.overflow="hidden"; ov.scrollTop=0;
-  animarFichas(ov); ligarVideo(ov,id);
+  animarFichas(ov); ligarVideo(ov,id); ligarMapa(ov,id);
   const fechar=()=>{cancelAnimationFrame(animRaf);ov.hidden=true;ov.classList.remove("medov","exov");document.body.style.overflow="";};
   ov.querySelector("#fecharCartao").onclick=fechar;
   const a=ov.querySelector("#exAnt"),s=ov.querySelector("#exSeg");
@@ -2505,6 +2510,14 @@ async function ligarVideo(ov,id){
   const v=box.querySelector("video"); v.play&&v.play().catch(()=>{});
   ov.querySelectorAll(".exfase,.rstrip,.exlado").forEach(x=>x.remove());
   const R=REAL[id]; if(R&&R.cues&&R.cues.length) box.insertAdjacentHTML("afterend",`<div class="mchips exdicas">${R.cues.map(c=>`<span class="mchip">${esc(c[0])}</span>`).join("")}</div>`);
+}
+/* Mapa de músculos realista (v1.17.0): o boneco dos vídeos MoveKit de frente e de costas, com os músculos pintados
+   (vermelho = principal, rosa = ajuda). Imagem encriptada em media/<id>.m; se faltar, fica o mapa desenhado. */
+async function ligarMapa(ov,id){
+  const box=ov.querySelector(`[data-mm="${id}"]`); if(!box) return;
+  const u=await midiaURL(id,"m"); if(!u||!box.isConnected) return;
+  box.innerHTML=`<div class="mmimg"><img src="${u}" alt="Músculos trabalhados, de frente e de costas"><div class="mmlab"><span>frente</span><span>costas</span></div></div>`;
+  box.closest(".exbox").classList.add("mmreal");
 }
 function ligarMiniaturas(root){ (root||document).querySelectorAll("[data-mt]:not([data-mtok])").forEach(el=>{ el.setAttribute("data-mtok","1");
   const id=el.dataset.mt,px=+el.dataset.px||60; midiaURL(id,"p").then(u=>{ if(u&&el.isConnected) el.innerHTML=`<img src="${u}" alt="" style="width:${px}px;height:${Math.round(px*1.1)}px">`; }); }); }

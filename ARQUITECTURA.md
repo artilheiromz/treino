@@ -123,3 +123,11 @@ Nunca editar a partir de uma cópia local antiga: isso apagaria os registos feit
   2. Gravar como `<id>.mp4` e `<id>.jpg` numa pasta.
   3. Correr `node treino-dados/midia.js <pasta> treino/media`.
 - **Funções:** `midiaURL(id,"v"|"p")` desencripta e devolve um blob URL. `ligarVideo` troca o desenho da ficha pelo vídeo. As miniaturas usam `data-mt` e são ligadas sozinhas, por MutationObserver.
+
+## Mapa de músculos realista (v1.17.0)
+- `media/<id>.m` é a imagem JPG (431×560) do boneco MoveKit de frente e de costas com os músculos pintados, encriptada como os vídeos.
+- **Gerar:** os scripts ficam fora do repositório público (em `/home/claude/mm`):
+  - `base.py` tira as duas bases dos vídeos (frente: abdominals-stretch-variation-two; costas: smith-machine-standing-shrugs, sem a máquina) e retira o vermelho original.
+  - `render.py` tem os contornos de cada músculo (lado esquerdo, espelhado) e a tabela de principal/ajuda por exercício (`EXM`).
+  - Gravar como `<id>.m.jpg` numa pasta e correr `node treino-dados/midia.js <pasta> treino/media`.
+- **Na app:** `ligarMapa(ov,id)` troca o mapa desenhado (`mapaMusc`) pela imagem; se a imagem faltar, fica o desenho.
