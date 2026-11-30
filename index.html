@@ -387,6 +387,10 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .rf{flex:1;text-align:center;font-size:12px;color:rgba(255,255,255,.7);border-radius:14px;padding:4px;border:2px solid transparent;display:flex;flex-direction:column;gap:4px;align-items:center}
 .rf.on{border-color:#ffd27a;color:#fff}.rf svg{width:100%;height:auto;border-radius:10px}
 .thumb .real{border-radius:10px}
+.thumb img{display:block;object-fit:cover;object-position:center 40%;border-radius:10px;background:#eceff2}
+.exvid{width:100%;border-radius:22px;overflow:hidden;background:#eef0f2;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.exvid video{display:block;width:100%;height:auto;aspect-ratio:960/532}
+.exdicas{margin-top:10px}
 .real .rnum{fill:#cfcfcf;font:600 4.6px -apple-system,system-ui,sans-serif;text-anchor:middle}
 .real .rlb{fill:#3a3d42;font:600 7.5px -apple-system,system-ui,sans-serif;text-anchor:middle}
 .real .rnum2{fill:#bdbdc2;font:700 5px -apple-system,system-ui,sans-serif;text-anchor:middle;letter-spacing:.4px}
@@ -425,7 +429,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.15.2"; // ver CHANGELOG.md
+const VERSAO = "1.16.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -658,8 +662,8 @@ const EX={
   abdominal:{nome:"Abdominal (crunch)",musc:"Abdominais",sec:"",equip:"Colchão",
     passos:["Deitado de costas, joelhos dobrados e pés no chão.","Mãos atrás da cabeça, sem puxar o pescoço.","Sobe os ombros do chão, a contrair a barriga.","Desce devagar."],
     cuidado:["Movimento curto: não é preciso sentar.","Olha para o tecto, não para os joelhos."]},
-  bike:{nome:"Bicicleta reclinada",musc:"Aquecimento (pernas e coração)",sec:"",equip:"Bicicleta com encosto",cardio:1,
-    passos:["Ajusta o banco para a perna ficar quase esticada no ponto mais longe.","Começa muito leve e aumenta um pouco aos 3 minutos.","Ritmo em que consegues falar."],cuidado:["Usa sempre a bicicleta com encosto."]},
+  bike:{nome:"Bicicleta",musc:"Aquecimento (pernas e coração)",sec:"",equip:"Bicicleta estática do ginásio",cardio:1,
+    passos:["Ajusta a altura do selim: com o pedal em baixo, a perna fica quase esticada.","Começa muito leve e aumenta um pouco aos 3 minutos.","Ritmo em que consegues falar."],cuidado:["Se o selim incomodar, ajusta a inclinação ou troca pela passadeira."]},
   passadeira:{nome:"Caminhada na passadeira",musc:"Aquecimento (pernas e coração)",sec:"",equip:"Passadeira",cardio:1,
     passos:["Começa a 4 km/h e sobe para 5 a 5,5 km/h.","Passada natural, braços a acompanhar.","Ritmo em que consegues falar."],cuidado:["Segura a barra só se precisares de equilíbrio."]}
 };
@@ -1344,7 +1348,7 @@ function exRow(id,serie,i,checks,ver){
   return `<div class="exr ${ok?"ok":""}">
     ${ver?`<span class="nb" aria-hidden="true">${typeof i==="string"?i:i+1}</span>`:`<button class="nb" data-ok="${i}" aria-pressed="${ok}" aria-label="Marcar ${esc(e.nome)} como feito">${ok?"✓":i+1}</button>`}
     <button class="exb" data-ex="${id}" aria-label="Ver como fazer: ${esc(e.nome)}">
-      <span class="thumb">${svgEx(id,74,false)}</span>
+      <span class="thumb" data-mt="${id}" data-px="74">${svgEx(id,74,false)}</span>
       <span class="col"><b>${esc(e.nome)}</b><span class="set">${esc(serie)}${e.tempo||e.cardio?"":" · descanso 60–90 s"}</span>
       <span class="mus">${esc(e.musc)}${ult?` · última ${kgF(ult.max)} kg${rec>ult.max?` · recorde ${kgF(rec)} kg`:""}`:""}</span></span>
       <span class="go" aria-hidden="true">›</span></button></div>`;
@@ -1397,16 +1401,16 @@ function abrirEx(id,lista,g){
   const serie=g?((g.ex.find(x=>x[0]===id)||[])[1]||"8–10 min"):"";
   ov.classList.add("medov","exov");
   ov.innerHTML=`<button class="navbtn" id="fecharCartao" aria-label="Fechar" style="position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px">✕</button>
-    ${REAL[id]?`<div class="exfig">${svgReal(id,340,true)}</div>
+    ${REAL[id]?`<div class="exfig" data-mid="${id}">${svgReal(id,340,true)}</div>
     <div class="exfase" aria-live="off"></div>
     <div class="rstrip">${[0,.5,1].map((f,i)=>`<div class="rf" data-i="${i}">${svgReal(id,110,false,f===1?REAL[id].r:f===.5?REAL[id].r/2:0)}<span>${i+1} · ${["Início","Meio","Fim"][i]}</span></div>`).join("")}</div>`
-    :`<div class="exfig">${svgEx(id,340,true)}</div>
+    :`<div class="exfig" data-mid="${id}">${svgEx(id,340,true)}</div>
     <div class="exfase" aria-live="off"></div>`}
     <div class="eyebrow" style="text-align:center;margin-top:8px">${g?`Treino ${g.id} · ${i<1?"aquecimento":"exercício "+i+" de "+(lista.length-1)}`:"Exercício"}</div>
     <div class="ct" style="text-align:center">${esc(e.nome)}</div>
     <div class="mchips"><span class="mchip m">${esc(e.musc)}</span>${e.sec?`<span class="mchip">${esc(e.sec)}</span>`:""}</div>
     ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}
-    ${REAL[id]&&!REAL[id].lado?`<div class="exbox"><h3>Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
+    ${REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
     <div class="exbox"><h3>Músculos trabalhados</h3><div style="display:flex;justify-content:center">${mapaMusc(id)}</div>
       <div class="mleg"><span><i class="lp"></i>principal</span><span><i class="ls"></i>ajuda</span></div></div>
     <div class="exbox"><h3>Como fazer</h3><ol>${e.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
@@ -1415,7 +1419,7 @@ function abrirEx(id,lista,g){
       ${e.cardio||e.tempo?"":`<div class="muted sm" style="margin-top:6px">${ult?`Última vez: ${kgF(ult.max)} kg (${curto(ult.data)})${rec>ult.max?` · recorde ${kgF(rec)} kg`:""}`:"Ainda sem carga registada. Começa leve."}</div>`}</div>
     ${lista&&lista.length>1?`<div class="exnav"><button class="linkbtn" id="exAnt" ${i<=0?"disabled":""}>‹ Anterior</button><button class="linkbtn" id="exSeg" ${i>=lista.length-1?"disabled":""}>Seguinte ›</button></div>`:""}`;
   ov.hidden=false; document.body.style.overflow="hidden"; ov.scrollTop=0;
-  animarFichas(ov);
+  animarFichas(ov); ligarVideo(ov,id);
   const fechar=()=>{cancelAnimationFrame(animRaf);ov.hidden=true;ov.classList.remove("medov","exov");document.body.style.overflow="";};
   ov.querySelector("#fecharCartao").onclick=fechar;
   const a=ov.querySelector("#exAnt"),s=ov.querySelector("#exSeg");
@@ -2378,7 +2382,7 @@ function renderPlano(){
     <div class="ink2">Cada treino: aquecimento de 8–10 min, os exercícios (3 séries de 10, descanso de 60–90 s) e 5 min de alongamento. Toca num exercício para ver como se faz.</div></div>`;
   Object.values(GINASIO).forEach(g=>{
     h+=`<div class="week gymw"><div class="spread"><h2>Treino ${g.id} <span class="muted" style="font-size:15px;font-weight:500">${DIAS[g.dia]}</span></h2><span class="ink2 sm">${esc(g.nome)}</span></div>
-      ${[g.aquec,...g.ex.map(x=>x[0])].map((id,i)=>`<button class="srow exs" data-pex="${id}" data-pg="${g.id}"><span class="thumb">${svgEx(id,56,false)}</span>
+      ${[g.aquec,...g.ex.map(x=>x[0])].map((id,i)=>`<button class="srow exs" data-pex="${id}" data-pg="${g.id}"><span class="thumb" data-mt="${id}" data-px="56">${svgEx(id,56,false)}</span>
         <span class="t">${esc(EX[id].nome)}<small>${i===0?"aquecimento · 8–10 min":esc(g.ex[i-1][1])+" · "+esc(EX[id].musc)}</small></span><span class="go" aria-hidden="true">›</span></button>`).join("")}</div>`;
   });
   el.innerHTML=h;
@@ -2410,6 +2414,34 @@ async function abrir(pin){
   let pt; try{ pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},key,b64(e.ct)); }catch(x){ throw new Error("codigo"); }
   return JSON.parse(new TextDecoder().decode(pt));
 }
+/* ===== Vídeos dos exercícios (MoveKit, v1.16.0) =====
+   Ficheiros encriptados em media/<id>.v (vídeo) e media/<id>.p (imagem), com o mesmo código de acesso dos dados
+   (chave PBKDF2 com o sal de media/index.json). O repositório é público, mas sem o código ninguém consegue ver os vídeos
+   (a licença MoveKit não permite redistribuir). Se não houver vídeo para um exercício, fica o desenho. */
+let MIDIA=null,MKEY=null;const MURL={};
+async function midiaIdx(){ if(!MIDIA){ try{const r=await fetch("media/index.json?t="+Date.now(),{cache:"no-store"});MIDIA=r.ok?await r.json():{files:{}};}catch(e){MIDIA={files:{}};} } return MIDIA; }
+function midiaKey(m){ if(!MKEY) MKEY=(async()=>{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(PIN_ACT),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(m.salt),iterations:m.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);})();
+  return MKEY; }
+function midiaURL(id,t){ const k=id+"."+t; if(MURL[k]) return MURL[k];
+  MURL[k]=(async()=>{ if(!PIN_ACT) return null; const m=await midiaIdx(), f=m.files&&m.files[id]&&m.files[id][t]; if(!f) return null;
+    const key=await midiaKey(m), r=await fetch(`media/${id}.${t}?h=${f.h}`); if(!r.ok) return null;
+    const buf=new Uint8Array(await r.arrayBuffer()), pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+    return URL.createObjectURL(new Blob([pt],{type:t==="v"?"video/mp4":"image/jpeg"})); })().catch(()=>{delete MURL[k];return null;});
+  return MURL[k]; }
+async function ligarVideo(ov,id){
+  const box=ov.querySelector(`[data-mid="${id}"]`); if(!box) return;
+  const [po,vi]=await Promise.all([midiaURL(id,"p"),midiaURL(id,"v")]);
+  if(!vi||!box.isConnected) return;
+  box.innerHTML=`<div class="exvid"><video src="${vi}" ${po?`poster="${po}"`:""} autoplay muted loop playsinline webkit-playsinline disablepictureinpicture></video></div>`;
+  const v=box.querySelector("video"); v.play&&v.play().catch(()=>{});
+  ov.querySelectorAll(".exfase,.rstrip,.exlado").forEach(x=>x.remove());
+  const R=REAL[id]; if(R&&R.cues&&R.cues.length) box.insertAdjacentHTML("afterend",`<div class="mchips exdicas">${R.cues.map(c=>`<span class="mchip">${esc(c[0])}</span>`).join("")}</div>`);
+}
+function ligarMiniaturas(root){ (root||document).querySelectorAll("[data-mt]:not([data-mtok])").forEach(el=>{ el.setAttribute("data-mtok","1");
+  const id=el.dataset.mt,px=+el.dataset.px||60; midiaURL(id,"p").then(u=>{ if(u&&el.isConnected) el.innerHTML=`<img src="${u}" alt="" style="width:${px}px;height:${Math.round(px*1.1)}px">`; }); }); }
+new MutationObserver(()=>{ if(PIN_ACT) ligarMiniaturas(document); }).observe(document.body,{childList:true,subtree:true});
+
 /* Ao voltar à app (o iPhone mantém-na aberta em segundo plano), vai buscar os dados mais recentes, para mostrar logo o que o Claude actualizou. */
 let PIN_ACT=null,ULT_LEITURA=0;
 document.addEventListener("visibilitychange",async()=>{

@@ -109,3 +109,17 @@ Nunca editar a partir de uma cópia local antiga: isso apagaria os registos feit
   2. Juntar os músculos em `MUSC_MAPA`.
   3. Juntar uma entrada em `GEN`, que regista o exercício em `REAL` automaticamente.
 - **Para o futuro:** fica em aberto, para outro dia, fazer renders 3D no Blender.
+
+
+## Vídeos dos exercícios (MoveKit, v1.16.0)
+- **Original:** o pack completo (588 vídeos, posters e metadata) está no repositório **privado** artilheiromz/movekit. `uso-treino.json` liga cada id da app ao vídeo MoveKit correspondente.
+- **Na app:**
+  - `media/<id>.v` é o vídeo MP4 a 960 px, encriptado.
+  - `media/<id>.p` é o poster JPG a 640 px, encriptado.
+  - Formato de cada ficheiro: [iv de 12 bytes][AES-GCM].
+  - A chave sai de PBKDF2 (600 mil iterações) com o código de acesso e o sal de `media/index.json`.
+- **Juntar ou trocar um vídeo:**
+  1. Converter com ffmpeg: `-an -vf scale=960:-2 -c:v libx264 -crf 27 -movflags +faststart`; poster com `scale=640:-2`.
+  2. Gravar como `<id>.mp4` e `<id>.jpg` numa pasta.
+  3. Correr `node treino-dados/midia.js <pasta> treino/media`.
+- **Funções:** `midiaURL(id,"v"|"p")` desencripta e devolve um blob URL. `ligarVideo` troca o desenho da ficha pelo vídeo. As miniaturas usam `data-mt` e são ligadas sozinhas, por MutationObserver.

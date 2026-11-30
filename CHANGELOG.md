@@ -7,6 +7,22 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.16.0 — 30 Nov 2026
+**Vídeos 3D reais em todos os exercícios do ginásio**, a partir do MoveKit Complete Pack comprado pelo Bruno (licença MK-LIC-92ZEK-6JVZF-N8RQR).
+- **Ficha de cada exercício:**
+  - Mostra o vídeo da animação em loop: um boneco 3D com o músculo trabalhado a vermelho, na máquina certa.
+  - As dicas aparecem por baixo do vídeo.
+  - O mapa dos músculos, os passos e os cuidados ficam como estavam.
+- **Plano e treino do dia:** as miniaturas dos exercícios passam a ser imagens 3D, em vez dos desenhos.
+- **Escolhas:**
+  - Bicicleta: bicicleta estática normal, de spinning, a pedido do Bruno. O texto da ficha foi actualizado.
+  - Rosca alternada: rosca com halteres, com a palma para cima, porque é a que mais trabalha o bíceps.
+- **Privacidade e licença:**
+  - Os vídeos ficam no repositório encriptados com o mesmo código de acesso dos dados, em `media/`, e só se vêem na app depois de pôr o código.
+  - O pack completo fica guardado no repositório privado artilheiromz/movekit.
+- **Leve:** os 21 vídeos foram reduzidos para 960 px e ocupam cerca de 4 MB no total.
+- **Sem vídeo:** se não houver vídeo para um exercício, ou se a ligação falhar, mostra-se o desenho de antes.
+
 ## v1.15.2 — 27 Nov 2026
 - **Plano de natação adiado uma semana:** a semana de 23 a 29 Nov fica como pausa, sem natação planeada.
   - Sessão 9 (Resistência): passa para 30 Nov.
