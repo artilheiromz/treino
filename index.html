@@ -397,6 +397,10 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .exov .mmimg{border:1px solid rgba(255,255,255,.45)}
 .exov .mleg{color:#fff}
 .exov .exnav .linkbtn{padding:10px 18px;font-weight:700}
+.exload{position:relative;aspect-ratio:960/532;background:#e9ecef}
+.mmload{position:relative;aspect-ratio:431/590;background:#eef0f2}
+.sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;animation:skm 1.3s linear infinite}
+@keyframes skm{from{background-position:120% 0}to{background-position:-120% 0}}
 .fig .ol{fill:#0a1c2e;stroke:#0a1c2e;stroke-width:4;stroke-linejoin:round}
 .fig .bd{fill:#eef3f6}.fig .bf{fill:#93a5b2}
 .fig .mu{fill:#ff5a2e}.fig .mu2{fill:#ffb08a;opacity:.85}
@@ -469,7 +473,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.17.1"; // ver CHANGELOG.md
+const VERSAO = "1.17.2"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1512,11 +1516,13 @@ const EXIC={
   equip:exI('<path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/>',"#e4dbff")};
 function abrirEx(id,lista,g){
   const e=EX[id], mk=EX_MK[id], ov=document.getElementById("cartao"), i=lista?lista.indexOf(id):-1;
+  const MK=!!(mk&&PIN_ACT&&(!MIDIA||(MIDIA.files&&MIDIA.files[id]))); // há vídeo MoveKit: mostra um espaço a carregar em vez do desenho antigo
   const h=historicoEx(id), rec=h.length?Math.max(...h.map(x=>x.max)):null, ult=h[h.length-1];
   const serie=g?((g.ex.find(x=>x[0]===id)||[])[1]||"8–10 min"):"";
   ov.classList.add("medov","exov");
   ov.innerHTML=`<button class="navbtn" id="fecharCartao" aria-label="Fechar" style="position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px">✕</button>
-    ${REAL[id]?`<div class="exfig" data-mid="${id}">${svgReal(id,340,true)}</div>
+    ${MK?`<div class="exfig" data-mid="${id}"><div class="exvid exload"><span class="sk"></span></div></div>`
+    :REAL[id]?`<div class="exfig" data-mid="${id}">${svgReal(id,340,true)}</div>
     <div class="exfase" aria-live="off"></div>
     <div class="rstrip">${[0,.5,1].map((f,i)=>`<div class="rf" data-i="${i}">${svgReal(id,110,false,f===1?REAL[id].r:f===.5?REAL[id].r/2:0)}<span>${i+1} · ${["Início","Meio","Fim"][i]}</span></div>`).join("")}</div>`
     :`<div class="exfig" data-mid="${id}">${svgEx(id,340,true)}</div>
@@ -1525,8 +1531,8 @@ function abrirEx(id,lista,g){
     <div class="ct">${esc(e.nome)}</div>
     <div class="mchips"><span class="mchip m">${esc(e.musc)}</span>${e.sec?`<span class="mchip">${esc(e.sec)}</span>`:""}</div>
     ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}</div>
-    ${REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>${EXIC.musc}Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
-    <div class="exbox"><h3>${EXIC.musc}Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${mapaMusc(id)}</div>
+    ${!MK&&REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>${EXIC.musc}Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
+    <div class="exbox"><h3>${EXIC.musc}Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${MK?`<div class="mmimg mmload"><span class="sk"></span></div>`:mapaMusc(id)}</div>
       <div class="mleg"><span><i class="lp"></i>principal</span><span><i class="ls"></i>ajuda</span></div></div>
     <div class="exbox"><h3>${EXIC.passos}Como fazer</h3><ol class="passos">${(mk?mk.passos:e.passos).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
     ${mk?`<div class="exbox err"><h3>${EXIC.erro}Erros a evitar</h3><ul>${mk.erros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
@@ -2548,8 +2554,13 @@ function midiaURL(id,t){ const k=id+"."+t; if(MURL[k]) return MURL[k];
   return MURL[k]; }
 async function ligarVideo(ov,id){
   const box=ov.querySelector(`[data-mid="${id}"]`); if(!box) return;
-  const [po,vi]=await Promise.all([midiaURL(id,"p"),midiaURL(id,"v")]);
-  if(!vi||!box.isConnected) return;
+  const pP=midiaURL(id,"p"), pV=midiaURL(id,"v");
+  pP.then(po=>{ if(po&&box.isConnected&&box.querySelector(".exload")) box.innerHTML=`<div class="exvid"><img src="${po}" alt="" style="display:block;width:100%;height:auto;aspect-ratio:960/532;object-fit:cover"></div>`; });
+  const [po,vi]=await Promise.all([pP,pV]);
+  if(!box.isConnected) return;
+  if(!vi){ // sem vídeo: volta ao desenho
+    if(box.querySelector(".exload,.exvid")){ box.innerHTML=REAL[id]?svgReal(id,340,true):svgEx(id,340,true); animarFichas(ov); }
+    return; }
   box.innerHTML=`<div class="exvid"><video src="${vi}" ${po?`poster="${po}"`:""} autoplay muted loop playsinline webkit-playsinline disablepictureinpicture></video></div>`;
   const v=box.querySelector("video"); v.play&&v.play().catch(()=>{});
   ov.querySelectorAll(".exfase,.rstrip,.exlado").forEach(x=>x.remove());
@@ -2559,7 +2570,8 @@ async function ligarVideo(ov,id){
    (vermelho = principal, rosa = ajuda). Imagem encriptada em media/<id>.m; se faltar, fica o mapa desenhado. */
 async function ligarMapa(ov,id){
   const box=ov.querySelector(`[data-mm="${id}"]`); if(!box) return;
-  const u=await midiaURL(id,"m"); if(!u||!box.isConnected) return;
+  const u=await midiaURL(id,"m"); if(!box.isConnected) return;
+  if(!u){ if(box.querySelector(".mmload")) box.innerHTML=mapaMusc(id); return; }
   box.innerHTML=`<div class="mmimg"><img src="${u}" alt="Músculos trabalhados, de frente e de costas"><div class="mmlab"><span>frente</span><span>costas</span></div></div>`;
   box.closest(".exbox").classList.add("mmreal");
 }
@@ -2576,7 +2588,8 @@ document.addEventListener("visibilitychange",async()=>{
     DADOS=d; if(document.getElementById("cartao").hidden) show(location.hash.slice(1)||"inicio"); }catch(e){}
 });
 function iniciar(d,pin){
-  if(pin){PIN_ACT=pin;ULT_LEITURA=Date.now();}
+  if(pin){PIN_ACT=pin;ULT_LEITURA=Date.now();
+    setTimeout(()=>{midiaIdx().then(midiaKey).catch(()=>{});},400);} // prepara já a chave dos vídeos, para a 1.ª ficha abrir logo com o vídeo
   DADOS=d; DIA_MIN=DADOS.perfil.inicio;
   diaSel=HOJE<DIA_MIN?DIA_MIN:HOJE>DIA_MAX?DIA_MAX:HOJE;
   document.getElementById("lock").hidden=true;

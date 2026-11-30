@@ -7,6 +7,12 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.17.2 — 30 Nov 2026
+**A primeira ficha já não mostra o desenho antigo antes do vídeo:**
+- Ao desbloquear a app, a chave dos vídeos é preparada logo em segundo plano. Antes só era preparada ao abrir a primeira ficha, o que atrasava o vídeo.
+- Enquanto o vídeo e o mapa de músculos carregam, aparece um espaço cinzento a brilhar em vez do desenho antigo. Depois aparece a imagem do exercício e, logo a seguir, o vídeo.
+- O desenho só aparece se o vídeo não carregar de todo, por exemplo sem internet.
+
 ## v1.17.1 — 30 Nov 2026
 **Ficha do exercício com o mesmo estilo de vidro do resto da app**, em vez do fundo preto:
 - **Fundo:** o mesmo azul de água do ecrã inicial.
