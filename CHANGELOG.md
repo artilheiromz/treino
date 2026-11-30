@@ -7,6 +7,12 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.17.3 — 30 Nov 2026
+**A app actualiza-se sozinha quando há versão nova:**
+- O GitHub Pages deixa o iPhone guardar a app até 10 minutos, por isso as mudanças demoravam a aparecer.
+- Ao abrir a app, ou ao voltar a ela, a app vê no servidor se há versão nova. Se houver, recarrega logo, sem pedir o código.
+- Nunca recarrega com uma ficha de exercício aberta. Nesse caso, espera pela próxima vez que voltares à app.
+
 ## v1.17.2 — 30 Nov 2026
 **A primeira ficha já não mostra o desenho antigo antes do vídeo:**
 - Ao desbloquear a app, a chave dos vídeos é preparada logo em segundo plano. Antes só era preparada ao abrir a primeira ficha, o que atrasava o vídeo.

@@ -473,7 +473,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.17.2"; // ver CHANGELOG.md
+const VERSAO = "1.17.3"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -2596,10 +2596,25 @@ function iniciar(d,pin){
   document.querySelector("main").hidden=false; document.querySelector("nav").hidden=false;
   show(location.hash.slice(1)||"inicio");
 }
+/* Actualização automática (v1.17.3): o GitHub Pages deixa o iPhone guardar a app até 10 minutos. Ao abrir ou voltar à app,
+   vê se há versão nova no servidor e, se houver, recarrega logo (o código fica guardado, por isso abre sem pedir nada). */
+let ULT_VERS=0;
+const vNum=v=>v.split(".").reduce((a,x)=>a*1000+(+x||0),0);
+async function verNova(){
+  if(Date.now()-ULT_VERS<60000) return; ULT_VERS=Date.now();
+  try{ const r=await fetch("index.html?nv="+Date.now(),{cache:"no-store"}); if(!r.ok) return;
+    const m=(await r.text()).match(/const VERSAO = "([\d.]+)"/); if(!m||vNum(m[1])<=vNum(VERSAO)) return;
+    const c=document.getElementById("cartao"); if(c&&!c.hidden) return; // não interrompe uma ficha aberta
+    await Promise.all(["./","index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+    location.replace(location.pathname+"?v="+m[1]+location.hash);
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") verNova(); });
 function bloquear(){ try{localStorage.removeItem("treino-pin");}catch(e){} location.hash=""; location.reload(); }
 (async()=>{
   const f=document.getElementById("lockf"), inp=document.getElementById("pin"), msg=document.getElementById("lockmsg"), btn=document.getElementById("lockbtn"), lem=document.getElementById("lembrar");
   let guardado=null; try{guardado=localStorage.getItem("treino-pin");}catch(e){}
+  verNova();
   if(guardado){ msg.textContent="A abrir…"; try{ iniciar(await abrir(guardado),guardado); return; }catch(e){ msg.textContent=e.message==="rede"?"Sem ligação à internet. Tenta outra vez.":""; try{localStorage.removeItem("treino-pin");}catch(x){} } }
   inp.focus();
   f.addEventListener("submit",async ev=>{
