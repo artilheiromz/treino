@@ -7,6 +7,15 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.18.0 — 30 Nov 2026
+**Registo da carga de cada série no próprio telemóvel:**
+- **No treino do dia:** cada exercício do ginásio tem caixas "Série 1, 2, 3" por baixo, para escrever a carga à medida que fazes. A prancha regista segundos e o abdominal repetições.
+- **Sugestão:** cada caixa vazia mostra a carga da última vez, a cinzento.
+- **Na ficha:** as mesmas caixas aparecem por baixo das séries, ligadas às da lista.
+- **Guardado:** fica guardado neste telemóvel (`cargas-<dia>`) e não se perde ao fechar a app.
+- **Enviar ao Claude:** um botão no fim da lista abre a partilha do iPhone com o resumo pronto, por exemplo "Supino reto com barra: 20 · 22,5 · 25 kg". Depois de o Claude registar o treino, as caixas dão lugar ao resumo.
+- **"Última vez":** passa a contar também as cargas escritas no telemóvel em dias que o Claude ainda não registou.
+
 ## v1.17.3 — 30 Nov 2026
 **A app actualiza-se sozinha quando há versão nova:**
 - O GitHub Pages deixa o iPhone guardar a app até 10 minutos, por isso as mudanças demoravam a aparecer.

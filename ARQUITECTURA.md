@@ -131,3 +131,10 @@ Nunca editar a partir de uma cópia local antiga: isso apagaria os registos feit
   - `render.py` tem os contornos de cada músculo (lado esquerdo, espelhado) e a tabela de principal/ajuda por exercício (`EXM`).
   - Gravar como `<id>.m.jpg` numa pasta e correr `node treino-dados/midia.js <pasta> treino/media`.
 - **Na app:** `ligarMapa(ov,id)` troca o mapa desenhado (`mapaMusc`) pela imagem; se a imagem faltar, fica o desenho.
+
+## Cargas por série (v1.18.0)
+- O Bruno escreve no telemóvel a carga de cada série. Fica em localStorage, na chave `cargas-<AAAA-MM-DD>` = `{idExercício:[kg|null,…]}`.
+- As caixas só aparecem em dias de ginásio até hoje que ainda não têm registo em `dados.enc.json`.
+- Unidades: `UNID` define `prancha` em segundos e `abdominal` em repetições; os outros exercícios são em kg.
+- O botão "Enviar cargas ao Claude" usa `navigator.share`; se não houver, copia o texto. O Claude regista essas cargas em `ginasio[].ex` como sempre.
+- `historicoEx` junta as cargas locais de dias sem registo, para a "última vez" e o recorde.

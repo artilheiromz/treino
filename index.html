@@ -398,6 +398,18 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .exov .mleg{color:#fff}
 .exov .exnav .linkbtn{padding:10px 18px;font-weight:700}
 .exload{position:relative;aspect-ratio:960/532;background:#e9ecef}
+.exw{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.cargas{display:flex;gap:8px;margin-left:44px}
+.cargas label{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.8)}
+.cargas .ci{display:flex;align-items:center;gap:4px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cargas .ci:focus-within{border-color:#fff;background:rgba(255,255,255,.24)}
+.cargas input{flex:1;width:100%;min-width:0;background:none;border:0;outline:none;color:#fff;font:700 17px/1 var(--body);padding:9px 0;-moz-appearance:textfield}
+.cargas input::placeholder{color:rgba(255,255,255,.45);font-weight:600}
+.cargas input::-webkit-outer-spin-button,.cargas input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cargas em{font-style:normal;font-size:12px;color:rgba(255,255,255,.7)}
+.cargas.cfic{margin:14px auto 0;max-width:320px;text-align:left}
+.envcg{display:block;width:100%;padding:13px 16px;font-weight:700;font-size:16px;margin-top:4px}
+.envcg:disabled{opacity:.45}
 .mmload{position:relative;aspect-ratio:431/590;background:#eef0f2}
 .sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;animation:skm 1.3s linear infinite}
 @keyframes skm{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -473,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.17.3"; // ver CHANGELOG.md
+const VERSAO = "1.18.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1448,11 +1460,58 @@ function svgReal(id,px,anim,fixo){
 
 const ginDia=d=>{if(d<GIN_INI)return null;const w=pd(d).getDay();return Object.values(GINASIO).find(g=>g.dia===w)||null;};
 const ginFeito=d=>ACT().find(a=>a.tipo==="musculacao"&&a.data===d);
-function historicoEx(id){ // [{data,max}] por ordem
-  return porData(gyms()).filter(a=>a.ex&&a.ex[id]).map(a=>({data:a.data,max:Math.max(...[].concat(a.ex[id]).filter(n=>typeof n==="number"))})).filter(h=>isFinite(h.max));}
+function historicoEx(id){ // [{data,max}] por ordem; junta as cargas escritas no telemóvel em dias que o Claude ainda não registou
+  const reg=porData(gyms()), ds=new Set(reg.map(a=>a.data));
+  const h=reg.filter(a=>a.ex&&a.ex[id]).map(a=>({data:a.data,max:Math.max(...[].concat(a.ex[id]).filter(n=>typeof n==="number"))}));
+  if(unidEx(id)==="kg") cargasLocais().forEach(([d,c])=>{ if(!ds.has(d)&&c[id]){ const v=c[id].filter(n=>typeof n==="number"); if(v.length) h.push({data:d,max:Math.max(...v)}); } });
+  return h.filter(x=>isFinite(x.max)).sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:0);}
+/* Cargas por série (v1.18.0): o Bruno escreve no telemóvel a carga de cada série; fica guardado no próprio telemóvel
+   (localStorage "cargas-<dia>") e no fim envia o resumo ao Claude com um toque, para ficar no registo encriptado. */
+const UNID={prancha:"s",abdominal:"reps"};
+const unidEx=id=>UNID[id]||"kg";
+const nSeries=s=>{const m=String(s||"").match(/^(\d+)\s*×/);return m?+m[1]:0;};
+function cargasLocais(){ const r=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&/^cargas-\d{4}-\d\d-\d\d$/.test(k)) r.push([k.slice(7),store.get(k)||{}]); } }catch(e){} return r.sort((a,b)=>a[0]<b[0]?-1:1); }
+function cargasAnt(id,d){ // valores da última vez antes deste dia, para sugerir
+  let best=null,bd="";
+  porData(gyms()).forEach(a=>{ if(a.data<d&&a.ex&&a.ex[id]&&a.data>bd){ const v=[].concat(a.ex[id]).filter(n=>typeof n==="number"); if(v.length){best=v;bd=a.data;} } });
+  cargasLocais().forEach(([x,c])=>{ if(x<d&&x>bd&&c[id]){ const v=c[id].filter(n=>typeof n==="number"); if(v.length){best=c[id];bd=x;} } });
+  return best||[];
+}
+function cargasHTML(d,id,serie){
+  const n=nSeries(serie); if(!d||!n||EX[id].cardio) return "";
+  const c=(store.get("cargas-"+d)||{})[id]||[], u=unidEx(id), ant=cargasAnt(id,d);
+  return `<div class="cargas" data-cd="${d}" data-cid="${id}">${Array.from({length:n},(_,k)=>{const a=ant[k]??ant[ant.length-1];
+    return `<label><span>Série ${k+1}</span><span class="ci"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-k="${k}" value="${typeof c[k]==="number"?kgF(c[k]):""}" placeholder="${typeof a==="number"?kgF(a):"–"}" aria-label="${esc(EX[id].nome)}, série ${k+1}, em ${u}"><em>${u}</em></span></label>`;}).join("")}</div>`;
+}
+function ligarCargas(root){
+  root.querySelectorAll(".cargas input").forEach(inp=>{ inp.oninput=()=>{
+    const box=inp.closest(".cargas"), d=box.dataset.cd, id=box.dataset.cid, all=store.get("cargas-"+d)||{};
+    const v=[...box.querySelectorAll("input")].map(x=>{const n=parseFloat(String(x.value).replace(",","."));return isFinite(n)?n:null;});
+    if(v.some(x=>x!==null)) all[id]=v; else delete all[id];
+    store.set("cargas-"+d,all);
+    document.querySelectorAll(`.cargas[data-cd="${d}"][data-cid="${id}"]`).forEach(o=>{ if(o!==box) o.querySelectorAll("input").forEach((x,k)=>{x.value=typeof v[k]==="number"?kgF(v[k]):"";}); });
+    const b=document.getElementById("envCargas"); if(b) b.disabled=!Object.keys(all).length;
+  }; inp.onfocus=()=>inp.select&&inp.select(); });
+}
+function textoCargas(d,g){
+  const c=store.get("cargas-"+d)||{};
+  const lin=g.ex.map(([id])=>id).filter(id=>c[id]&&c[id].some(x=>x!==null)).map(id=>`${EX[id].nome}: ${c[id].map(x=>x===null?"–":kgF(x)).join(" · ")} ${unidEx(id)}`);
+  return `Treino ${g.id} (${g.nome}) · ${longo(d)}\n${lin.join("\n")}`;
+}
+async function enviarCargas(d,g,btn){
+  const t=textoCargas(d,g), orig=btn.textContent;
+  try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(t); btn.textContent="Copiado. Cola na conversa com o Claude"; }
+  catch(e){ prompt("Copia e envia ao Claude:",t); }
+  setTimeout(()=>{btn.textContent=orig;},3000);
+}
 function volumeTreino(a){let v=0;if(!a.ex)return 0;for(const [id,c] of Object.entries(a.ex)){const reps=(a.reps&&a.reps[id])||10;[].concat(c).forEach(k=>{if(typeof k==="number")v+=k*reps;});}return v;}
 
-function exRow(id,serie,i,checks,ver){
+function exRow(id,serie,i,checks,ver,cd){
+  const cg=cd?cargasHTML(cd,id,serie):"";
+  return cg?`<div class="exw">${exRow0(id,serie,i,checks,ver)}${cg}</div>`:exRow0(id,serie,i,checks,ver);
+}
+function exRow0(id,serie,i,checks,ver){
   const e=EX[id], h=historicoEx(id), ult=h[h.length-1], rec=h.length?Math.max(...h.map(x=>x.max)):null;
   const ok=checks.includes(i);
   return `<div class="exr ${ok?"ok":""}">
@@ -1481,7 +1540,7 @@ function resumoGin(t){
 function corpoGin(d,g,passado){
   const t=ginFeito(d), checks=store.get("gin-"+d)||[], al=store.get("gin-al-"+d)||[], pre=store.get("gin-pre-"+d)||[];
   const st=t?{c:"done",t:"Feito"}:d===HOJE?{c:"today",t:"Hoje"}:d<HOJE?{c:"miss",t:"Sem registo"}:{c:"",t:DC[pd(d).getDay()]};
-  const ver=!!t||passado;
+  const ver=!!t||passado, cd=!t&&d<=HOJE?d:null;
   let h=`<div class="hero gym">
     <div class="spread"><span class="k">Musculação · Treino ${g.id}</span><span class="pill ${st.c}">${st.t}</span></div>
     <h1 style="margin-top:6px">${esc(g.nome)}</h1>
@@ -1492,10 +1551,12 @@ function corpoGin(d,g,passado){
       <label class="chk" for="gpre${i}"><input type="checkbox" id="gpre${i}" data-gpre="${i}" ${pre.includes(i)?"checked":""}><span>${p}</span></label>`).join("")}</div>`;
   h+=`<div class="spread"><h3>1 · Aquecimento</h3><span class="muted sm">8–10 min</span></div>${exRow(g.aquec,"8–10 min, ritmo leve",`<svg viewBox="0 0 24 24" width="18" height="18"><path d="${ICO.flame}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,[],true)}`;
   h+=`<div class="spread"><h3>2 · Exercícios</h3>${ver?"":`<span class="muted sm">Toca no número quando acabares</span>`}</div>
-    <div class="blocks">${g.ex.map(([id,s],i)=>exRow(id,s,i,checks,ver)).join("")}</div>`;
+    ${cd?`<div class="muted sm" style="margin-top:-4px">Escreve a carga de cada série à medida que fazes. Fica guardado neste telemóvel.</div>`:""}
+    <div class="blocks">${g.ex.map(([id,s],i)=>exRow(id,s,i,checks,ver,cd)).join("")}</div>
+    ${cd?`<button class="linkbtn envcg" id="envCargas" ${Object.keys(store.get("cargas-"+d)||{}).length?"":"disabled"}>Enviar cargas ao Claude</button>`:""}`;
   h+=`<div class="spread"><h3>3 · Alongamento</h3><span class="muted sm">5 min</span></div><div class="pre">${g.along.map((p,i)=>`
       <label class="chk" for="gal${i}"><input type="checkbox" id="gal${i}" data-gal="${i}" ${al.includes(i)?"checked":""} ${ver?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>`;
-  if(!ver) h+=`<div class="card ink2" style="font-size:15px">No fim, manda ao Claude o print do resumo do Apple Watch e os pesos que usaste em cada exercício (basta, por exemplo, "supino 20, 20, 25").</div>`;
+  if(cd) h+=`<div class="card ink2" style="font-size:15px">No fim, toca em <b>Enviar cargas ao Claude</b> e manda também o print do resumo do Apple Watch.</div>`;
   return h;
 }
 function ligarGin(el,d,g){
@@ -1503,7 +1564,9 @@ function ligarGin(el,d,g){
   el.querySelectorAll("[data-gpre]").forEach(cb=>cb.onchange=()=>{const i=+cb.dataset.gpre;let c=store.get("gin-pre-"+d)||[];c=cb.checked?c.concat(i):c.filter(x=>x!==i);store.set("gin-pre-"+d,c);});
   el.querySelectorAll("[data-gal]").forEach(cb=>cb.onchange=()=>{const i=+cb.dataset.gal;let c=store.get("gin-al-"+d)||[];c=cb.checked?c.concat(i):c.filter(x=>x!==i);store.set("gin-al-"+d,c);});
   const lista=[g.aquec,...g.ex.map(x=>x[0])];
-  el.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>abrirEx(b.dataset.ex,lista,g));
+  el.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>abrirEx(b.dataset.ex,lista,g,el.querySelector(".cargas")?d:null));
+  ligarCargas(el);
+  const be=el.querySelector("#envCargas"); if(be) be.onclick=()=>enviarCargas(d,g,be);
 }
 /* Ícones das secções da ficha (v1.17.1) */
 const exI=(d,c)=>`<i class="exic" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></i>`;
@@ -1514,7 +1577,7 @@ const EXIC={
   aviso:exI('<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',"#ffd27a"),
   ben:exI('<circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.8 2.8 5.6-6"/>',"#9dffc4"),
   equip:exI('<path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/>',"#e4dbff")};
-function abrirEx(id,lista,g){
+function abrirEx(id,lista,g,cd){
   const e=EX[id], mk=EX_MK[id], ov=document.getElementById("cartao"), i=lista?lista.indexOf(id):-1;
   const MK=!!(mk&&PIN_ACT&&(!MIDIA||(MIDIA.files&&MIDIA.files[id]))); // há vídeo MoveKit: mostra um espaço a carregar em vez do desenho antigo
   const h=historicoEx(id), rec=h.length?Math.max(...h.map(x=>x.max)):null, ult=h[h.length-1];
@@ -1530,7 +1593,8 @@ function abrirEx(id,lista,g){
     <div class="exhead"><div class="eyebrow">${g?`Treino ${g.id} · ${i<1?"aquecimento":"exercício "+i+" de "+(lista.length-1)}`:"Exercício"}</div>
     <div class="ct">${esc(e.nome)}</div>
     <div class="mchips"><span class="mchip m">${esc(e.musc)}</span>${e.sec?`<span class="mchip">${esc(e.sec)}</span>`:""}</div>
-    ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}</div>
+    ${serie?`<div class="exset"><b>${esc(serie)}</b>${e.tempo||e.cardio?"":"<span>descanso 60–90 s entre séries</span>"}</div>`:""}
+    ${cd&&serie?cargasHTML(cd,id,serie).replace('class="cargas"','class="cargas cfic"'):""}</div>
     ${!MK&&REAL[id]&&!REAL[id].lado?`<div class="exbox exlado"><h3>${EXIC.musc}Vista de lado</h3><div class="exfig">${svgEx(id,300,true,true)}</div></div>`:""}
     <div class="exbox"><h3>${EXIC.musc}Músculos trabalhados</h3><div class="mmapa" data-mm="${id}">${MK?`<div class="mmimg mmload"><span class="sk"></span></div>`:mapaMusc(id)}</div>
       <div class="mleg"><span><i class="lp"></i>principal</span><span><i class="ls"></i>ajuda</span></div></div>
@@ -1543,11 +1607,13 @@ function abrirEx(id,lista,g){
     ${lista&&lista.length>1?`<div class="exnav"><button class="linkbtn" id="exAnt" ${i<=0?"disabled":""}>‹ Anterior</button><button class="linkbtn" id="exSeg" ${i>=lista.length-1?"disabled":""}>Seguinte ›</button></div>`:""}`;
   ov.hidden=false; document.body.style.overflow="hidden"; ov.scrollTop=0;
   animarFichas(ov); ligarVideo(ov,id); ligarMapa(ov,id);
-  const fechar=()=>{cancelAnimationFrame(animRaf);ov.hidden=true;ov.classList.remove("medov","exov");document.body.style.overflow="";};
+  const fechar=()=>{cancelAnimationFrame(animRaf);ov.hidden=true;ov.classList.remove("medov","exov");document.body.style.overflow="";
+    if(cd&&document.querySelector("#v-treinos .cargas")){const y=window.scrollY;renderTreinos();window.scrollTo(0,y);}};
   ov.querySelector("#fecharCartao").onclick=fechar;
   const a=ov.querySelector("#exAnt"),s=ov.querySelector("#exSeg");
-  if(a) a.onclick=()=>abrirEx(lista[i-1],lista,g);
-  if(s) s.onclick=()=>abrirEx(lista[i+1],lista,g);
+  if(a) a.onclick=()=>abrirEx(lista[i-1],lista,g,cd);
+  if(s) s.onclick=()=>abrirEx(lista[i+1],lista,g,cd);
+  ligarCargas(ov);
 }
 
 /* ===== Utilitários ===== */
