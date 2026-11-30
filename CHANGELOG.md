@@ -7,6 +7,10 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.18.1 — 30 Nov 2026
+- **Mapa de músculos:** se a app já estava aberta antes de haver imagens novas, a lista de imagens ficava desactualizada e aparecia o mapa antigo, por exemplo na bicicleta. Agora, quando falta uma imagem, a app vai buscar de novo a lista ao servidor.
+- **Caixas de carga por série:** passam a aparecer também nos dias de ginásio futuros que ainda não têm registo, para já as poderes ver e preparar.
+
 ## v1.18.0 — 30 Nov 2026
 **Registo da carga de cada série no próprio telemóvel:**
 - **No treino do dia:** cada exercício do ginásio tem caixas "Série 1, 2, 3" por baixo, para escrever a carga à medida que fazes. A prancha regista segundos e o abdominal repetições.

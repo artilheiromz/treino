@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.18.0"; // ver CHANGELOG.md
+const VERSAO = "1.18.1"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1540,7 +1540,7 @@ function resumoGin(t){
 function corpoGin(d,g,passado){
   const t=ginFeito(d), checks=store.get("gin-"+d)||[], al=store.get("gin-al-"+d)||[], pre=store.get("gin-pre-"+d)||[];
   const st=t?{c:"done",t:"Feito"}:d===HOJE?{c:"today",t:"Hoje"}:d<HOJE?{c:"miss",t:"Sem registo"}:{c:"",t:DC[pd(d).getDay()]};
-  const ver=!!t||passado, cd=!t&&d<=HOJE?d:null;
+  const ver=!!t||passado, cd=!t?d:null;
   let h=`<div class="hero gym">
     <div class="spread"><span class="k">Musculação · Treino ${g.id}</span><span class="pill ${st.c}">${st.t}</span></div>
     <h1 style="margin-top:6px">${esc(g.nome)}</h1>
@@ -1579,7 +1579,7 @@ const EXIC={
   equip:exI('<path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/>',"#e4dbff")};
 function abrirEx(id,lista,g,cd){
   const e=EX[id], mk=EX_MK[id], ov=document.getElementById("cartao"), i=lista?lista.indexOf(id):-1;
-  const MK=!!(mk&&PIN_ACT&&(!MIDIA||(MIDIA.files&&MIDIA.files[id]))); // há vídeo MoveKit: mostra um espaço a carregar em vez do desenho antigo
+  const MK=!!(mk&&PIN_ACT); // há vídeo MoveKit: mostra um espaço a carregar em vez do desenho antigo
   const h=historicoEx(id), rec=h.length?Math.max(...h.map(x=>x.max)):null, ult=h[h.length-1];
   const serie=g?((g.ex.find(x=>x[0]===id)||[])[1]||"8–10 min"):"";
   ov.classList.add("medov","exov");
@@ -2608,12 +2608,15 @@ async function abrir(pin){
    (chave PBKDF2 com o sal de media/index.json). O repositório é público, mas sem o código ninguém consegue ver os vídeos
    (a licença MoveKit não permite redistribuir). Se não houver vídeo para um exercício, fica o desenho. */
 let MIDIA=null,MKEY=null;const MURL={};
-async function midiaIdx(){ if(!MIDIA){ try{const r=await fetch("media/index.json?t="+Date.now(),{cache:"no-store"});MIDIA=r.ok?await r.json():{files:{}};}catch(e){MIDIA={files:{}};} } return MIDIA; }
+let MIDIA_T=0;
+async function midiaIdx(fresco){ if(!MIDIA||(fresco&&Date.now()-MIDIA_T>20000)){ MIDIA_T=Date.now(); try{const r=await fetch("media/index.json?t="+Date.now(),{cache:"no-store"});MIDIA=r.ok?await r.json():{files:{}};}catch(e){MIDIA={files:{}};} } return MIDIA; }
 function midiaKey(m){ if(!MKEY) MKEY=(async()=>{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(PIN_ACT),"PBKDF2",false,["deriveKey"]);
   return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(m.salt),iterations:m.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);})();
   return MKEY; }
 function midiaURL(id,t){ const k=id+"."+t; if(MURL[k]) return MURL[k];
-  MURL[k]=(async()=>{ if(!PIN_ACT) return null; const m=await midiaIdx(), f=m.files&&m.files[id]&&m.files[id][t]; if(!f) return null;
+  MURL[k]=(async()=>{ if(!PIN_ACT) return null; let m=await midiaIdx(), f=m.files&&m.files[id]&&m.files[id][t];
+    if(!f){ m=await midiaIdx(true); f=m.files&&m.files[id]&&m.files[id][t]; } // a lista pode ter mudado desde que a app abriu
+    if(!f){ delete MURL[k]; return null; }
     const key=await midiaKey(m), r=await fetch(`media/${id}.${t}?h=${f.h}`); if(!r.ok) return null;
     const buf=new Uint8Array(await r.arrayBuffer()), pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
     return URL.createObjectURL(new Blob([pt],{type:t==="v"?"video/mp4":"image/jpeg"})); })().catch(()=>{delete MURL[k];return null;});
