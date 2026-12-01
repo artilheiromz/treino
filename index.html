@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.18.1"; // ver CHANGELOG.md
+const VERSAO = "1.18.2"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1498,12 +1498,11 @@ function textoCargas(d,g){
   const lin=g.ex.map(([id])=>id).filter(id=>c[id]&&c[id].some(x=>x!==null)).map(id=>`${EX[id].nome}: ${c[id].map(x=>x===null?"–":kgF(x)).join(" · ")} ${unidEx(id)}`);
   return `Treino ${g.id} (${g.nome}) · ${longo(d)}\n${lin.join("\n")}`;
 }
-async function enviarCargas(d,g,btn){
+async function enviarCargas(d,g,btn){ // v1.18.2: copia logo o resumo (a partilha do iPhone não mostrava o Claude)
   const t=textoCargas(d,g), orig=btn.textContent;
-  try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
-  try{ await navigator.clipboard.writeText(t); btn.textContent="Copiado. Cola na conversa com o Claude"; }
-  catch(e){ prompt("Copia e envia ao Claude:",t); }
-  setTimeout(()=>{btn.textContent=orig;},3000);
+  try{ await navigator.clipboard.writeText(t); btn.textContent="Copiado ✓ Cola na conversa com o Claude"; }
+  catch(e){ try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e2){ if(e2&&e2.name==="AbortError") return; } prompt("Copia e envia ao Claude:",t); }
+  setTimeout(()=>{btn.textContent=orig;},4000);
 }
 function volumeTreino(a){let v=0;if(!a.ex)return 0;for(const [id,c] of Object.entries(a.ex)){const reps=(a.reps&&a.reps[id])||10;[].concat(c).forEach(k=>{if(typeof k==="number")v+=k*reps;});}return v;}
 
@@ -1534,7 +1533,7 @@ function resumoGin(t){
       ${f(t.fcMedia?t.fcMedia+(t.fcMax?" / "+t.fcMax:""):null,"Frequência cardíaca média"+(t.fcMax?" / máxima":""))}
       ${f(vol?(vol>=1000?f1(vol/1000)+" t":vol+" kg"):null,"volume levantado")}
     </div>
-    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}</span><span class="num">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" kg":""}</span></div>`).join("")}</div>`:""}
+    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}${t.subs&&t.subs[id]?`<span class="muted" style="display:block;font-size:12.5px">feito: ${esc(t.subs[id])}</span>`:""}</span><span class="num" style="white-space:nowrap;padding-left:10px">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" "+unidEx(id):""}</span></div>`).join("")}</div>`:""}
     ${t.notas?`<div class="ink2">${esc(t.notas)}</div>`:""}</div>`;
 }
 function corpoGin(d,g,passado){
@@ -1553,10 +1552,10 @@ function corpoGin(d,g,passado){
   h+=`<div class="spread"><h3>2 · Exercícios</h3>${ver?"":`<span class="muted sm">Toca no número quando acabares</span>`}</div>
     ${cd?`<div class="muted sm" style="margin-top:-4px">Escreve a carga de cada série à medida que fazes. Fica guardado neste telemóvel.</div>`:""}
     <div class="blocks">${g.ex.map(([id,s],i)=>exRow(id,s,i,checks,ver,cd)).join("")}</div>
-    ${cd?`<button class="linkbtn envcg" id="envCargas" ${Object.keys(store.get("cargas-"+d)||{}).length?"":"disabled"}>Enviar cargas ao Claude</button>`:""}`;
+    ${cd?`<button class="linkbtn envcg" id="envCargas" ${Object.keys(store.get("cargas-"+d)||{}).length?"":"disabled"}>Copiar cargas para o Claude</button>`:""}`;
   h+=`<div class="spread"><h3>3 · Alongamento</h3><span class="muted sm">5 min</span></div><div class="pre">${g.along.map((p,i)=>`
       <label class="chk" for="gal${i}"><input type="checkbox" id="gal${i}" data-gal="${i}" ${al.includes(i)?"checked":""} ${ver?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>`;
-  if(cd) h+=`<div class="card ink2" style="font-size:15px">No fim, toca em <b>Enviar cargas ao Claude</b> e manda também o print do resumo do Apple Watch.</div>`;
+  if(cd) h+=`<div class="card ink2" style="font-size:15px">No fim, toca em <b>Copiar cargas para o Claude</b>, cola na conversa com o Claude e manda também o print do resumo do Apple Watch.</div>`;
   return h;
 }
 function ligarGin(el,d,g){

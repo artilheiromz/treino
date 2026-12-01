@@ -7,6 +7,11 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.18.2 — 1 Dez 2026
+- **Copiar cargas:** o botão passa a chamar-se "Copiar cargas para o Claude" e copia logo o resumo. Basta colá-lo na conversa. A partilha do iPhone não mostrava o Claude como destino.
+- **Resumo do treino de ginásio:** mostra por baixo de cada exercício o que foi feito em vez dele, quando houve troca de máquina (por exemplo, "feito: na máquina de ombros"). As cargas já não partem para a linha seguinte.
+- **Dados:** primeiro treino de ginásio (Treino A, 1 Dez).
+
 ## v1.18.1 — 30 Nov 2026
 - **Mapa de músculos:** se a app já estava aberta antes de haver imagens novas, a lista de imagens ficava desactualizada e aparecia o mapa antigo, por exemplo na bicicleta. Agora, quando falta uma imagem, a app vai buscar de novo a lista ao servidor.
 - **Caixas de carga por série:** passam a aparecer também nos dias de ginásio futuros que ainda não têm registo, para já as poderes ver e preparar.
