@@ -7,6 +7,10 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.18.3 — 1 Dez 2026
+- **Correcção:** o separador Progresso → Treinos ficava vazio depois do primeiro treino de ginásio, porque a tabela de actividades esperava uma distância em todos os registos.
+- **Progresso → Treinos:** nova secção **Ginásio** com o número de treinos, o tempo, o peso total levantado (carga × repetições) e as calorias. Na tabela de actividades, os treinos de ginásio aparecem como "Ginásio A/B/C", com o peso levantado.
+
 ## v1.18.2 — 1 Dez 2026
 - **Copiar cargas:** o botão passa a chamar-se "Copiar cargas para o Claude" e copia logo o resumo. Basta colá-lo na conversa. A partilha do iPhone não mostrava o Claude como destino.
 - **Resumo do treino de ginásio:** mostra por baixo de cada exercício o que foi feito em vez dele, quando houve troca de máquina (por exemplo, "feito: na máquina de ombros"). As cargas já não partem para a linha seguinte.

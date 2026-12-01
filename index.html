@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.18.2"; // ver CHANGELOG.md
+const VERSAO = "1.18.3"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1504,6 +1504,7 @@ async function enviarCargas(d,g,btn){ // v1.18.2: copia logo o resumo (a partilh
   catch(e){ try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e2){ if(e2&&e2.name==="AbortError") return; } prompt("Copia e envia ao Claude:",t); }
   setTimeout(()=>{btn.textContent=orig;},4000);
 }
+const volTxt=v=>!v?"–":v>=1000?f1(v/1000)+" t":v+" kg";
 function volumeTreino(a){let v=0;if(!a.ex)return 0;for(const [id,c] of Object.entries(a.ex)){const reps=(a.reps&&a.reps[id])||10;[].concat(c).forEach(k=>{if(typeof k==="number")v+=k*reps;});}return v;}
 
 function exRow(id,serie,i,checks,ver,cd){
@@ -2066,6 +2067,7 @@ function treinosView(pb){
   const ritmos=swims().filter(x=>ritmoSeg(x)).map(x=>({x:x.data,y:ritmoSeg(x)}));
   const testes=swims().filter(x=>x.teste10);
   const lista=ACT().filter(dentro).slice().sort((a,b)=>a.data<b.data?1:-1);
+  const G=gyms().filter(dentro), gVol=G.reduce((a,x)=>a+volumeTreino(x),0), gMin=G.reduce((a,x)=>a+(x.duracao||0),0), gKcal=G.reduce((a,x)=>a+(x.kcal||0),0);
   pb.innerHTML=`${chips}
     <h3>Natação</h3>
     <div class="tiles">
@@ -2073,6 +2075,12 @@ function treinosView(pb){
       <div class="tile"><div class="k">Sessões</div><div class="v">${N.n}<small> de ${sessPlan}</small></div><span class="muted sm">${per==="geral"?"até hoje":"na semana"}</span></div>
       <div class="tile"><div class="k">Tempo na água</div><div class="v">${fmtMin(N.min)}</div></div>
       <div class="tile"><div class="k">Ritmo médio</div><div class="v">${N.ritmo}<small> /100 m</small></div></div>
+    </div>
+    <h3>Ginásio</h3>
+    <div class="tiles">
+      <div class="tile"><div class="k">Treinos</div><div class="v">${G.length}</div><span class="muted sm">${fmtMin(gMin)} no total</span></div>
+      <div class="tile"><div class="k">Peso levantado</div><div class="v">${volTxt(gVol)}</div><span class="muted sm">carga × repetições</span></div>
+      <div class="tile"><div class="k">Calorias</div><div class="v">${gKcal}<small> kcal</small></div><span class="muted sm">activas</span></div>
     </div>
     <h3>Caminhadas</h3>
     <div class="tiles">
@@ -2091,8 +2099,8 @@ function treinosView(pb){
     <div class="card stack"><h2>Teste de 10 minutos</h2>
       ${testes.length?`<div class="facts" style="margin-top:0">${testes.map(t=>`<div><b>${t.teste10} m</b><span>${curto(t.data)}${t.teste10Piscinas?" · "+t.teste10Piscinas+" piscinas":""}</span></div>`).join("")}</div>`:`<div class="muted">Primeiro teste a 3 Nov, repetido a 30 Nov.</div>`}</div>
     <div class="card stack"><h2>Actividades</h2>${lista.length?`<div class="tw"><table>
-      <thead><tr><th>Data</th><th>Tipo</th><th>Distância</th><th>Tempo</th><th>Ritmo</th><th>Freq. cardíaca</th></tr></thead>
-      <tbody>${lista.map(x=>`<tr data-dia="${x.data}" style="cursor:pointer"><td>${curto(x.data)}</td><td>${x.tipo==="natacao"?"Natação":"Caminhada"}</td><td>${x.tipo==="natacao"?x.distancia+" m":f1(x.distancia)+" km"}</td><td>${x.duracao?fmtMin(x.duracao):""}</td><td>${esc(x.ritmo||"")}</td><td>${x.fcMedia||""}</td></tr>`).join("")}</tbody></table></div>
+      <thead><tr><th>Data</th><th>Tipo</th><th>Distância / peso</th><th>Tempo</th><th>Ritmo</th><th>Freq. cardíaca</th></tr></thead>
+      <tbody>${lista.map(x=>`<tr data-dia="${x.data}" style="cursor:pointer"><td>${curto(x.data)}</td><td>${x.tipo==="natacao"?"Natação":x.tipo==="musculacao"?"Ginásio"+(x.treino?" "+x.treino:""):"Caminhada"}</td><td>${x.tipo==="natacao"?x.distancia+" m":x.tipo==="musculacao"?volTxt(volumeTreino(x)):x.distancia!=null?f1(x.distancia)+" km":""}</td><td>${x.duracao?fmtMin(x.duracao):""}</td><td>${esc(x.ritmo||"")}</td><td>${x.fcMedia||""}</td></tr>`).join("")}</tbody></table></div>
       <div class="muted sm">Toca numa linha para abrir o dia.</div>`:`<div class="muted">Ainda sem actividades. A primeira aparece depois de mandares o resumo de 3 Nov ao Claude.</div>`}</div>`;
   pb.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{periodoSel=b.dataset.per;renderProgresso();});
   pb.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{diaSel=b.dataset.dia;go("treinos");});
