@@ -7,6 +7,10 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.18.4 — 3 Dez 2026
+- **Resumo do treino de ginásio:** quando um exercício foi feito com outro número de repetições, aparece por baixo do nome, por exemplo "12 repetições por série". O peso levantado do treino já entrava com essas repetições.
+- **Dados:** primeiro treino de pernas (Treino B, 3 Dez).
+
 ## v1.18.3 — 1 Dez 2026
 - **Correcção:** o separador Progresso → Treinos ficava vazio depois do primeiro treino de ginásio, porque a tabela de actividades esperava uma distância em todos os registos.
 - **Progresso → Treinos:** nova secção **Ginásio** com o número de treinos, o tempo, o peso total levantado (carga × repetições) e as calorias. Na tabela de actividades, os treinos de ginásio aparecem como "Ginásio A/B/C", com o peso levantado.

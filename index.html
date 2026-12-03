@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.18.3"; // ver CHANGELOG.md
+const VERSAO = "1.18.4"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1534,7 +1534,7 @@ function resumoGin(t){
       ${f(t.fcMedia?t.fcMedia+(t.fcMax?" / "+t.fcMax:""):null,"Frequência cardíaca média"+(t.fcMax?" / máxima":""))}
       ${f(vol?(vol>=1000?f1(vol/1000)+" t":vol+" kg"):null,"volume levantado")}
     </div>
-    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}${t.subs&&t.subs[id]?`<span class="muted" style="display:block;font-size:12.5px">feito: ${esc(t.subs[id])}</span>`:""}</span><span class="num" style="white-space:nowrap;padding-left:10px">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" "+unidEx(id):""}</span></div>`).join("")}</div>`:""}
+    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}${(t.subs&&t.subs[id])||(t.reps&&t.reps[id])?`<span class="muted" style="display:block;font-size:12.5px">${[t.reps&&t.reps[id]?t.reps[id]+" repetições por série":"",t.subs&&t.subs[id]?"feito: "+esc(t.subs[id]):""].filter(Boolean).join(" · ")}</span>`:""}</span><span class="num" style="white-space:nowrap;padding-left:10px">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" "+unidEx(id):""}</span></div>`).join("")}</div>`:""}
     ${t.notas?`<div class="ink2">${esc(t.notas)}</div>`:""}</div>`;
 }
 function corpoGin(d,g,passado){
