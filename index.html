@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.18.4"; // ver CHANGELOG.md
+const VERSAO = "1.19.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -685,6 +685,9 @@ const EX={
   flexora:{nome:"Cadeira flexora",musc:"Parte de trás da coxa",sec:"Gémeos",equip:"Máquina flexora (sentado)",
     passos:["Senta-te com a almofada por cima das coxas e o rolo por trás dos tornozelos.","Joelhos alinhados com o eixo da máquina.","Dobra os joelhos, puxando o rolo para baixo e para trás.","Volta devagar até quase esticar."],
     cuidado:["A anca não sai do banco.","Não deixes o peso cair na volta."]},
+  flexoraDeit:{nome:"Cadeira flexora deitada",musc:"Parte de trás da coxa",sec:"Glúteos e gémeos",equip:"Máquina flexora (deitado)",
+    passos:["Deita-te de barriga para baixo, com os joelhos logo a seguir à ponta do banco.","O rolo fica por trás das pernas, logo acima dos calcanhares.","Agarra as pegas e puxa os calcanhares em direcção ao rabo.","Volta devagar até quase esticar as pernas."],
+    cuidado:["A anca fica encostada ao banco: não a deixes levantar.","Entrou no lugar do stiff (3 Dez): poupa a zona lombar."]},
   stiff:{nome:"Stiff adaptado",musc:"Parte de trás da coxa e glúteos",sec:"Lombar",equip:"Barra leve ou halteres",
     passos:["Em pé, pés à largura da anca, barra junto às coxas.","Joelhos ligeiramente dobrados (e ficam assim).","Leva a anca para trás e desce a barra junto às pernas até abaixo dos joelhos.","Volta a subir empurrando a anca para a frente."],
     cuidado:["Costas sempre direitas: se arredondarem, desce menos.","Começa muito leve. Se sentires a lombar, pára e diz ao Claude."]},
@@ -748,6 +751,9 @@ const EX_MK={
   flexora:{passos:["Ajusta o banco e o encosto para os joelhos ficarem alinhados com o eixo da máquina.","Senta-te bem para trás, coxas assentes, e baixa a almofada até prender as coxas.","Apoia a parte de baixo das pernas em cima do rolo, logo acima dos tornozelos.","Agarra os punhos da almofada e encosta bem a anca ao banco.","Puxa os calcanhares para baixo e para trás, em direcção ao banco, até onde a máquina deixa.","Volta devagar até os joelhos ficarem quase esticados, e repete."],
     erros:["Levantar a anca do banco: deixa de ser só a perna a trabalhar.","Trancar os joelhos na volta: os músculos de trás da coxa descansam.","Pôr o rolo na barriga da perna em vez de logo acima do tornozelo.","Deixar o peso voltar de repente."],
     benef:["Trabalha só a parte de trás da coxa, sem ajuda da frente da coxa nem da anca.","Sentado, os músculos trabalham mais esticados.","A máquina guia o movimento, por isso é seguro para quem está a começar."]},
+  flexoraDeit:{passos:["Ajusta o rolo para ficar por trás das pernas, logo acima dos calcanhares.","Deita-te de barriga para baixo, com os joelhos mesmo a seguir à ponta do banco.","Agarra as pegas da frente e encosta bem a anca ao banco.","Puxa os calcanhares em direcção ao rabo, até onde a máquina deixa.","Aperta um instante lá em cima, com a parte de trás das coxas contraída.","Desce devagar até as pernas ficarem quase esticadas, e repete."],
+    erros:["Levantar a anca do banco para ajudar: tira o trabalho às coxas e força a lombar.","Dar balanço ou puxar com pressa: o peso sobe por inércia.","Deixar o peso cair na descida.","Esticar as pernas por completo e bater o peso em baixo."],
+    benef:["Trabalha a parte de trás da coxa sem carregar a coluna, ao contrário do stiff.","Deitado, a anca fica fixa e o movimento é simples de aprender.","Equilibra a força entre a frente e a trás da coxa, o que protege os joelhos."]},
   stiff:{passos:["Fica de pé com os pés à largura da anca e agarra a barra logo por fora dos joelhos, braços esticados.","Começa direito, com a barra à altura da anca, e destranca os joelhos com uma dobra pequena.","Empurra a anca para trás e desce a barra junto às pernas, dobrando pela anca, com as costas direitas.","Desce até sentires um bom alongamento atrás das coxas, sempre com a barra perto das pernas.","Empurra a anca para a frente e aperta os glúteos para voltares a ficar de pé.","Em cima, anca esticada e peito aberto; respira e repete."],
     erros:["Esticar ou trancar os joelhos com força: pode forçar a articulação.","Arredondar a lombar em baixo: carrega a coluna em vez de esticar as coxas.","Deixar a barra afastar-se das pernas: esmaga a lombar em baixo.","Dobrar demasiado os joelhos: vira um levantamento normal."],
     benef:["Desenvolve a parte de trás das coxas com um alongamento profundo.","Fortalece os glúteos para esticar a anca.","Ensina a dobrar bem pela anca."]},
@@ -792,7 +798,7 @@ const EX_MK={
 const GINASIO={
   A:{id:"A",dia:2,nome:"Peito, ombros e tríceps",aquec:"bike",ex:[["supino","3 × 10"],["supinoInc","3 × 10"],["supinoMaq","3 × 10"],["desenvSmith","3 × 10"],["elevLat","3 × 10"],["tricepsPolia","3 × 10"]],
     along:["Peito na parede ou na porta — 30 s cada lado","Ombro: braço cruzado à frente do peito — 30 s cada lado","Tríceps: mão nas costas, por trás da cabeça — 30 s cada lado","Rodar os ombros devagar — 10 vezes"]},
-  B:{id:"B",dia:4,nome:"Pernas",aquec:"bike",ex:[["abdutora","3 × 10"],["flexora","3 × 10"],["stiff","3 × 10"],["extensora","3 × 10"],["legPress","3 × 10"],["panturrilha","3 × 10"]],
+  B:{id:"B",dia:4,nome:"Pernas",aquec:"bike",ex:[["abdutora","3 × 10"],["flexora","3 × 10"],["flexoraDeit","3 × 10"],["extensora","3 × 10"],["legPress","3 × 10"],["panturrilha","3 × 10"]],
     along:["Frente da coxa: em pé, com apoio, puxar o pé atrás — 30 s cada perna","Trás da coxa: sentado no banco, perna esticada — 30 s cada perna","Glúteo: sentado, tornozelo em cima do joelho — 30 s cada lado","Gémeos: mãos na parede, perna atrás esticada — 30 s cada perna"]},
   C:{id:"C",dia:6,nome:"Costas, bíceps e abdominais",aquec:"passadeira",ex:[["puxada","3 × 10"],["remadaTri","3 × 10"],["remadaBaixa","3 × 10"],["facePull","3 × 10"],["rosca","3 × 10"],["prancha","3 × 20–30 s"],["abdominal","3 × 12"]],
     along:["Costas: braços esticados à frente, arredondar — 30 s","Dorsal: agarrar um poste e levar a anca para trás — 30 s cada lado","Bíceps: palma na parede, braço esticado — 30 s cada lado","Peito na parede ou na porta — 30 s cada lado"]}
@@ -825,7 +831,7 @@ const META={
 Object.keys(META).forEach(k=>Object.assign(ANIM[k],META[k]));
 const MUSC_MAPA={supino:[["peito"],["triceps","ombro"]],supinoInc:[["peito"],["ombro","triceps"]],supinoMaq:[["peito"],["triceps","ombro"]],
   desenvSmith:[["ombro"],["triceps","trapezio"]],elevLat:[["ombro"],["trapezio"]],tricepsPolia:[["triceps"],[]],abdutora:[["abdutores"],["gluteos"]],
-  flexora:[["posterior"],["gemeos"]],stiff:[["posterior","gluteos"],["lombar"]],extensora:[["quadriceps"],[]],legPress:[["quadriceps","gluteos"],["posterior","gemeos"]],
+  flexora:[["posterior"],["gemeos"]],stiff:[["posterior","gluteos"],["lombar"]],flexoraDeit:[["posterior"],["gluteos","gemeos"]],extensora:[["quadriceps"],[]],legPress:[["quadriceps","gluteos"],["posterior","gemeos"]],
   panturrilha:[["gemeos"],[]],puxada:[["dorsais"],["biceps","ombroP"]],remadaTri:[["dorsais"],["biceps","trapezio"]],remadaBaixa:[["dorsais","trapezio"],["ombroP","biceps"]],
   facePull:[["ombroP"],["trapezio"]],rosca:[["biceps"],["antebraco"]],prancha:[["abdominais"],["ombro","gluteos"]],abdominal:[["abdominais"],[]],
   bike:[["quadriceps"],["gemeos","gluteos"]],passadeira:[["quadriceps","gemeos"],["gluteos","posterior"]]};
@@ -1434,6 +1440,7 @@ function desenharGen(id,P,k,det){const R=REAL[id],G=GEN[id],M=MUSC_MAPA[id]||[[]
   if(G.inset)o+=insetPega(G.inset);
   if(det&&R.cues.length)o+=dicas(R);
   return o;}
+ANIM.flexoraDeit=ANIM.flexora;GEN.flexoraDeit=GEN.flexora;META.flexoraDeit=META.flexora; // v1.19.0: desenho de recurso (sem internet) = flexora
 Object.keys(GEN).forEach(id=>{const A=ANIM[id];if(!A||REAL[id])return;const G=GEN[id],an={...A,...(G.track?{track:G.track}:{}),...(G.kf?{kf:G.kf,base:G.base}:{}),...(G.baseX?{base:{...A.base,...G.baseX}}:{})};
   const cues=(A.cues||[]).map(c=>c[1]).slice(0,2).map((t,i)=>[t,i?-1:14,314]);
   REAL[id]={gen:1,an,dur:A.dur,r:A.loop?.5:(A.r||.5),forca:A.forca,lado:1,fases:A.fases||[""],cues,draw:(P,k,det)=>desenharGen(id,P,k,det)};});

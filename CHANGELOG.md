@@ -7,6 +7,14 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.19.0 — 3 Dez 2026
+**O stiff adaptado sai do Treino B e entra a cadeira flexora deitada**, a pedido do Bruno (poupa a zona lombar):
+- **Ficha nova:** vídeo MoveKit (lying-leg-curl), como fazer, erros a evitar, benefícios e mapa de músculos (parte de trás da coxa; glúteos e gémeos a ajudar).
+- **Treino B:** passa a ser abdutora, flexora sentada, flexora deitada, extensora, leg press e panturrilha.
+- **Registo de 3 Dez:** as cargas que estavam no stiff (25 · 25 · 25 kg) passam para a flexora deitada, que foi o que se fez. Ficam a aparecer como sugestão no próximo Treino B.
+- **Sem internet:** se o vídeo não carregar, aparece o desenho da cadeira flexora.
+- O stiff continua guardado na app, caso volte a ser preciso.
+
 ## v1.18.4 — 3 Dez 2026
 - **Resumo do treino de ginásio:** quando um exercício foi feito com outro número de repetições, aparece por baixo do nome, por exemplo "12 repetições por série". O peso levantado do treino já entrava com essas repetições.
 - **Dados:** primeiro treino de pernas (Treino B, 3 Dez).

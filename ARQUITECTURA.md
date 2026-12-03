@@ -138,3 +138,8 @@ Nunca editar a partir de uma cópia local antiga: isso apagaria os registos feit
 - Unidades: `UNID` define `prancha` em segundos e `abdominal` em repetições; os outros exercícios são em kg.
 - O botão "Enviar cargas ao Claude" usa `navigator.share`; se não houver, copia o texto. O Claude regista essas cargas em `ginasio[].ex` como sempre.
 - `historicoEx` junta as cargas locais de dias sem registo, para a "última vez" e o recorde.
+
+## Exercícios trocados (v1.19.0)
+- O Treino B usa `flexoraDeit` (cadeira flexora deitada) em vez de `stiff`. O `stiff` continua definido em EX/EX_MK, mas sai do plano.
+- Um exercício novo precisa de entrada em `EX`, `EX_MK`, `MUSC_MAPA` e no plano (`GINASIO`), mais os ficheiros `media/<id>.v|.p|.m`. Para o desenho de recurso basta apontar `ANIM`, `GEN` e `META` para um exercício parecido.
+- `treino-dados/midia.js` é o script que encripta os media; os scripts do mapa de músculos estão no repositório privado movekit, em `ferramentas/mapa-musculos`.
