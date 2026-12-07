@@ -7,6 +7,21 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.20.0 — 7 Dez 2026
+**Plano de natação, fase 2 · Consistência (9 Dez a 15 Jan, 15 sessões)**, a pedido do Bruno: distâncias moderadas para cumprir e sentir-se bem, em vez de metas altas.
+- **Distâncias:** 700 m nas primeiras semanas, a subir cerca de 50 m por semana até 800–850 m em Janeiro. Ficam abaixo do que o Bruno já fez nos melhores dias (1000 m).
+- **Três tipos de sessão, à vez:**
+  - Base contínua: blocos de crawl com bruços pelo meio, cada vez mais longos.
+  - Técnica: piscinas soltas de crawl com braçada longa, mais blocos curtos.
+  - Ritmo leve: uma escada de piscinas, com crawl enquanto der e bruços para recuperar.
+- **Sem sprints fortes nem pernas de costas.** Os blocos finais são curtos, porque eram os que ficavam esquecidos.
+- **Mínimo para contar:** cada sessão diz qual é o mínimo para os dias difíceis (aquecimento e bloco principal).
+- **Semanas de festas:** só 2 sessões, com a sexta 25 Dez e a sexta 1 Jan livres.
+- **Teste de 10 minutos a 15 Jan,** com o objectivo de pelo menos 13 piscinas.
+- **No separador Plano:** as fases aparecem com título. Na ficha do dia aparece "fase 2 · sessão X de 15".
+- **Conquistas:** "Plano de natação completo" passa a contar só a fase 1. Há uma conquista nova, "Fase da consistência completa". "Teste batido" aponta para 15 Jan.
+- **Dados:** natação de 7 Dez (sessão 12, teste de 10 min: 300 m) e pesagem de 5 Dez.
+
 ## v1.19.0 — 3 Dez 2026
 **O stiff adaptado sai do Treino B e entra a cadeira flexora deitada**, a pedido do Bruno (poupa a zona lombar):
 - **Ficha nova:** vídeo MoveKit (lying-leg-curl), como fazer, erros a evitar, benefícios e mapa de músculos (parte de trás da coxa; glúteos e gémeos a ajudar).

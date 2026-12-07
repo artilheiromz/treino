@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.19.0"; // ver CHANGELOG.md
+const VERSAO = "1.20.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -557,11 +557,107 @@ const PLANO = [
              B("Teste","10 min contínuos: conta as piscinas e compara com as 12 de 3 Nov","","Moderado","350–400"),
              B("Principal","2 × 8 piscinas crawl","desc. 60 s","Moderado",400),
              B("Retorno à calma","8 piscinas variadas","","Leve",200) ],
-    nota:"Mesmo teste de 3 Nov (12 piscinas = 300 m). Objectivo: 14 a 16 piscinas." }
+    nota:"Mesmo teste de 3 Nov (12 piscinas = 300 m). Objectivo: 14 a 16 piscinas." },
+  /* ===== Fase 2 · Consistência (v1.20.0): a pedido do Bruno, distâncias moderadas (700–850 m) que subem
+     um pouco por semana, para cumprir e sentir-se bem, em vez de metas altas. Cada sessão tem um mínimo. */
+  { id:"s13", data:"2026-12-09", sem:6, fase:2, nome:"Base contínua", dur:"35 min", total:700,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","3 × 6 piscinas: 4 crawl + 2 bruços, sem parar dentro do bloco","desc. 60 s","Moderado",450),
+             B("Bruços","4 piscinas bruços leve","","Leve",100),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (550 m)." },
+  { id:"s14", data:"2026-12-11", sem:6, fase:2, nome:"Técnica", dur:"35 min", total:700,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Técnica","6 × 1 piscina crawl: braçada longa, cabeça baixa, sem pressa","desc. 20 s","Leve",150),
+             B("Principal","4 × 3 piscinas: 2 crawl + 1 bruços","desc. 40 s","Moderado",300),
+             B("À vontade","4 piscinas: crawl ou bruços, como te sentires","","Leve",100),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (550 m)." },
+  { id:"s15", data:"2026-12-14", sem:7, fase:2, nome:"Base contínua", dur:"35 min", total:700,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","2 × 8 piscinas: 6 crawl + 2 bruços","desc. 90 s","Moderado",400),
+             B("Bruços","6 piscinas bruços leve","","Leve",150),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (500 m)." },
+  { id:"s16", data:"2026-12-16", sem:7, fase:2, nome:"Técnica", dur:"40 min", total:750,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Técnica","8 × 1 piscina crawl: braçada longa, cabeça baixa, sem pressa","desc. 20 s","Leve",200),
+             B("Principal","4 × 3 piscinas: 2 crawl + 1 bruços","desc. 40 s","Moderado",300),
+             B("Bruços","4 piscinas bruços leve","","Leve",100),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (600 m)." },
+  { id:"s17", data:"2026-12-18", sem:7, fase:2, nome:"Ritmo leve", dur:"35 min", total:700,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Escada","2 – 4 – 6 – 4 – 2 piscinas: crawl enquanto der, bruços para recuperar","desc. 45 s entre degraus","Moderado",450),
+             B("Bruços","4 piscinas bruços leve","","Leve",100),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (550 m)." },
+  { id:"s18", data:"2026-12-21", sem:8, fase:2, nome:"Base contínua", dur:"40 min", total:750,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","3 × 6 piscinas: 5 crawl + 1 bruços","desc. 60 s","Moderado",450),
+             B("Bruços","6 piscinas bruços leve","","Leve",150),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (550 m)." },
+  { id:"s19", data:"2026-12-23", sem:8, fase:2, nome:"Técnica", dur:"40 min", total:750,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Técnica","8 × 1 piscina crawl: braçada longa, cabeça baixa, sem pressa","desc. 20 s","Leve",200),
+             B("Principal","5 × 3 piscinas: 2 crawl + 1 bruços","desc. 40 s","Moderado",375),
+             B("Retorno à calma","3 piscinas variadas, bem devagar","","Leve",75) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (675 m)." },
+  { id:"s20", data:"2026-12-28", sem:9, fase:2, nome:"Ritmo leve", dur:"40 min", total:750,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Escada","2 – 4 – 6 – 6 – 4 – 2 piscinas: crawl enquanto der, bruços para recuperar","desc. 45 s entre degraus","Moderado",600),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (700 m)." },
+  { id:"s21", data:"2026-12-30", sem:9, fase:2, nome:"Base contínua", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","2 × 10 piscinas: 8 crawl + 2 bruços","desc. 90 s","Moderado",500),
+             B("Bruços","6 piscinas bruços leve","","Leve",150),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (600 m)." },
+  { id:"s22", data:"2027-01-04", sem:10, fase:2, nome:"Técnica", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Técnica","8 × 1 piscina crawl: braçada longa, cabeça baixa, sem pressa","desc. 20 s","Leve",200),
+             B("Principal","6 × 3 piscinas: 2 crawl + 1 bruços","desc. 40 s","Moderado",450),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (750 m)." },
+  { id:"s23", data:"2027-01-06", sem:10, fase:2, nome:"Ritmo leve", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Escada","2 – 4 – 6 – 6 – 4 – 2 piscinas: crawl enquanto der, bruços para recuperar","desc. 40 s entre degraus","Moderado",600),
+             B("Bruços","2 piscinas bruços leve","","Leve",50),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (700 m)." },
+  { id:"s24", data:"2027-01-08", sem:10, fase:2, nome:"Base contínua", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","3 × 8 piscinas: 6 crawl + 2 bruços","desc. 60 s","Moderado",600),
+             B("Retorno à calma","4 piscinas variadas, bem devagar","","Leve",100) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (700 m)." },
+  { id:"s25", data:"2027-01-11", sem:11, fase:2, nome:"Técnica", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Técnica","8 × 1 piscina crawl: braçada longa, cabeça baixa, sem pressa","desc. 20 s","Leve",200),
+             B("Principal","4 × 4 piscinas: 3 crawl + 1 bruços","desc. 40 s","Moderado",400),
+             B("Bruços","4 piscinas bruços leve","","Leve",100) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (700 m)." },
+  { id:"s26", data:"2027-01-13", sem:11, fase:2, nome:"Base contínua", dur:"45 min", total:850,
+    blocos:[ B("Aquecimento","4 piscinas variadas, devagar","","Leve",100),
+             B("Principal","2 × 12 piscinas: 9 crawl + 3 bruços","desc. 2 min","Moderado",600),
+             B("Bruços","4 piscinas bruços leve","","Leve",100),
+             B("Retorno à calma","2 piscinas variadas, bem devagar","","Leve",50) ],
+    nota:"Dia difícil? O mínimo para contar é o aquecimento e o bloco principal (700 m)." },
+  { id:"s27", data:"2027-01-15", sem:11, fase:2, nome:"Teste de 10 minutos", dur:"40 min", total:800,
+    blocos:[ B("Aquecimento","4 piscinas variadas + 4 crawl leve","","Leve",200),
+             B("Teste","10 min contínuos: conta as piscinas e compara com as 12 de 3 Nov e de 7 Dez","Bruços quando precisares, mas sem parar","Moderado","300–350"),
+             B("Crawl","2 × 4 piscinas crawl","desc. 60 s","Moderado",200),
+             B("Retorno à calma","4 piscinas variadas, bem devagar","","Leve",100) ],
+    nota:"Objectivo: pelo menos 13 piscinas, sem forçar. Se chegares às 12 com menos esforço, também é progresso." }
 ];
-const PLANO_INI="2026-11-02", PLANO_FIM="2026-12-13", MUDANCA_DIAS="2026-11-09";
-const SEMANAS = { 1:["2026-11-02","2026-11-08"], 2:["2026-11-09","2026-11-15"], 3:["2026-11-16","2026-11-22"], 4:["2026-11-23","2026-11-29"], 5:["2026-11-30","2026-12-06"], 6:["2026-12-07","2026-12-13"] };
-const PAUSAS={4:"Semana de pausa: o plano passou uma semana para a frente."}; // semanas sem natação planeada
+const FASES={1:{nome:"Fase 1 · Começar",txt:"As primeiras 12 sessões: voltar à água e medir o ponto de partida."},
+  2:{nome:"Fase 2 · Consistência",txt:"Sessões de 700 a 850 m que sobem um pouco por semana. O importante é ir e cumprir; cada sessão tem um mínimo para os dias difíceis."}};
+const faseDe=s=>s.fase||1;
+const PLANO_INI="2026-11-02", PLANO_FIM="2027-01-17", MUDANCA_DIAS="2026-11-09";
+const SEMANAS = { 1:["2026-11-02","2026-11-08"], 2:["2026-11-09","2026-11-15"], 3:["2026-11-16","2026-11-22"], 4:["2026-11-23","2026-11-29"], 5:["2026-11-30","2026-12-06"], 6:["2026-12-07","2026-12-13"],
+  7:["2026-12-14","2026-12-20"], 8:["2026-12-21","2026-12-27"], 9:["2026-12-28","2027-01-03"], 10:["2027-01-04","2027-01-10"], 11:["2027-01-11","2027-01-17"] };
+const PAUSAS={4:"Semana de pausa: o plano passou uma semana para a frente.",8:"Semana de festas: só 2 sessões, a sexta 25 Dez fica livre.",9:"Semana de festas: só 2 sessões, a sexta 1 Jan fica livre."}; // semanas sem natação planeada
 const NSEM=Object.keys(SEMANAS).map(Number);
 const CAMINHADA = { nome:"Caminhada", alvo:"30–45 min", obj:60,
   passos:["Ritmo em que consigas falar, mas sintas a respiração mais activa","Primeiros 5 min devagar para aquecer","Apple Watch: Caminhada ao ar livre","Sapatilhas confortáveis e água"] };
@@ -1910,7 +2006,7 @@ function renderTreinos(){
     const s=ag.s, st=estadoSessao(s), t=feito(s.id);
     const checks=store.get("nat-"+s.id)||[], pre=store.get("nat-pre-"+d)||[];
     corpo+=`<div class="hero">
-      <div class="spread"><span class="k">Natação · sessão ${PLANO.indexOf(s)+1} de ${PLANO.length}</span><span class="pill ${st.c}">${st.t}</span></div>
+      <div class="spread"><span class="k">Natação · fase ${faseDe(s)} · sessão ${PLANO.filter(x=>faseDe(x)===faseDe(s)).indexOf(s)+1} de ${PLANO.filter(x=>faseDe(x)===faseDe(s)).length}</span><span class="pill ${st.c}">${st.t}</span></div>
       <h1 style="margin-top:6px">${esc(s.nome)}</h1>
       <div class="hfacts"><div><b class="big">${pisc(s.total)}</b><span>piscinas</span></div><div><b>${s.totalTxt||s.total} m</b><span>distância</span></div><div><b>${s.dur}</b><span>duração</span></div></div></div>`;
     if(t) corpo+=resumoNat(t,s);
@@ -2205,7 +2301,8 @@ function conquistas(){
   const maisPlano=S.filter(x=>{const s=PLANO.find(p=>p.id===x.sessao);return s&&x.distancia>=s.total*1.1;}).map(x=>x.data);
   const t1=S.find(x=>x.teste10), t2=t1?S.find(x=>x.teste10&&x.data>t1.data&&x.teste10>t1.teste10):null;
   const melhorTeste=Math.max(0,...S.map(x=>x.teste10||0));
-  const todos=PLANO.every(s=>feito(s.id))?PLANO[PLANO.length-1].data:null;
+  const F1=PLANO.filter(s=>faseDe(s)===1), F2=PLANO.filter(s=>faseDe(s)===2);
+  const todos=F1.every(s=>feito(s.id))?F1[F1.length-1].data:null, todos2=F2.every(s=>feito(s.id))?F2[F2.length-1].data:null;
   const mesesNat={}; S.forEach(x=>{const m=x.data.slice(0,7);mesesNat[m]=(mesesNat[m]||0)+(x.distancia||0);});
   let mesAq=null,acM={}; for(const x of S){const m=x.data.slice(0,7);acM[m]=(acM[m]||0)+(x.distancia||0);if(acM[m]>=10000&&!mesAq)mesAq=x.data;}
   const melhorMes=Math.max(0,...Object.values(mesesNat));
@@ -2272,7 +2369,7 @@ function conquistas(){
     {id:"km",cat:"natacao",ic:"star",t:"1 km num treino",d:"1000 m (40 piscinas) num só treino.",data:prim(S,x=>(x.distancia||0)>=1000),falta:faltaM(1000-Math.max(0,...S.map(x=>x.distancia||0)))},
     {id:"km15",cat:"natacao",txt:"1,5",t:"1,5 km num treino",d:"1500 m (60 piscinas) num só treino.",data:prim(S,x=>(x.distancia||0)>=1500),falta:faltaM(1500-Math.max(0,...S.map(x=>x.distancia||0)))},
     {id:"km2",cat:"natacao",txt:"2K",t:"2 km num treino",d:"2000 m (80 piscinas) num só treino.",data:prim(S,x=>(x.distancia||0)>=2000),falta:faltaM(2000-Math.max(0,...S.map(x=>x.distancia||0)))},
-    {id:"teste2",cat:"natacao",ic:"trophy",t:"Teste batido",d:"Mais metros no teste de 10 minutos do que na primeira vez.",data:t2?.data,falta:"Novo teste a 7 Dez"},
+    {id:"teste2",cat:"natacao",ic:"trophy",t:"Teste batido",d:"Mais metros no teste de 10 minutos do que na primeira vez.",data:t2?.data,falta:"Próximo teste a 15 Jan"},
     ...[350,400,500].map(m=>({id:"teste"+m,cat:"natacao",txt:String(m),t:`Teste: ${m} m`,d:`${m} m (${m/25} piscinas) no teste de 10 minutos.`,data:prim(S,x=>(x.teste10||0)>=m),falta:`Melhor: ${melhorTeste} m`})),
     {id:"ritmo3",cat:"natacao",txt:"3:00",t:"Ritmo abaixo de 3:00",d:"Ritmo médio abaixo de 3:00 por 100 m num treino.",data:prim(S,x=>ritmoSeg(x)&&ritmoSeg(x)<180),falta:`Melhor: ${mmss(Math.min(...S.map(ritmoSeg).filter(Boolean)))}`},
     {id:"ritmo25",cat:"natacao",txt:"2:30",t:"Ritmo abaixo de 2:30",d:"Ritmo médio abaixo de 2:30 por 100 m num treino.",data:prim(S,x=>ritmoSeg(x)&&ritmoSeg(x)<150),falta:`Melhor: ${mmss(Math.min(...S.map(ritmoSeg).filter(Boolean)))}`},
@@ -2283,7 +2380,8 @@ function conquistas(){
     {id:"t5",cat:"natacao",txt:"5K",t:"5 km nadados",d:"5 km nadados no total.",data:acum(S,5000,x=>x.distancia),falta:faltaM(5000-totM)},
     {id:"t10",cat:"natacao",txt:"10K",t:"10 km nadados",d:"10 km nadados no total.",data:acum(S,10000,x=>x.distancia),falta:faltaM(10000-totM)},
     {id:"t25",cat:"natacao",txt:"25K",t:"25 km nadados",d:"25 km nadados no total.",data:acum(S,25000,x=>x.distancia),falta:faltaM(25000-totM)},
-    {id:"plano5",cat:"natacao",ic:"trophy",t:"Plano de natação completo",d:"Todas as sessões do plano de 5 semanas feitas.",data:todos,falta:`${PLANO.filter(s=>feito(s.id)).length} de ${PLANO.length} sessões`},
+    {id:"plano5",cat:"natacao",ic:"trophy",t:"Plano de natação completo",d:"Todas as sessões da fase 1 do plano de natação feitas.",data:todos,falta:`${F1.filter(s=>feito(s.id)).length} de ${F1.length} sessões`},
+    {id:"fase2",cat:"natacao",ic:"trophy",t:"Fase da consistência completa",d:"Todas as sessões da fase 2 do plano de natação feitas.",data:todos2,falta:`${F2.filter(s=>feito(s.id)).length} de ${F2.length} sessões`},
     /* ---- Musculação ---- */
     {id:"gin1",cat:"musculacao",ic:"halter",t:"Primeira série",d:"Primeiro treino de ginásio registado.",data:G[0]?.data,falta:`Começa a ${curto(GIN_INI)}`},
     {id:"ginABC",cat:"musculacao",txt:"ABC",t:"Ciclo completo",d:"Treinos A, B e C na mesma semana.",data:semABC,falta:"A, B e C na mesma semana"},
@@ -2559,10 +2657,11 @@ function partilharImg(cv,nome,titulo){
 /* ===== PLANO ===== */
 function renderPlano(){
   const el=document.getElementById("v-plano");
-  let h=`<div class="stack" style="gap:6px"><div class="eyebrow">Novembro e Dezembro 2026</div><h1>Plano de treino</h1>
+  let h=`<div class="stack" style="gap:6px"><div class="eyebrow">Novembro 2026 a Janeiro 2027</div><h1>Plano de treino</h1>
     <div class="ink2">Natação à segunda, quarta e sexta. A partir de ${curto(GIN_INI)}: ginásio à terça, quinta e sábado (antes disso, caminhadas opcionais).</div></div>`;
   NSEM.forEach(w=>{
     const [i0,i1]=SEMANAS[w];
+    if(w===1||w===6){const F=FASES[w===1?1:2];h+=`<div class="stack" style="gap:4px;margin-top:${w===1?6:14}px"><div class="eyebrow">Natação${w===6?" · a partir de 9 Dez":""}</div><h2 style="margin:0">${F.nome}</h2><div class="ink2 sm">${F.txt}</div></div>`;}
     const ss=PLANO.filter(s=>s.sem===w), tot=ss.reduce((a,s)=>a+s.total,0);
     const fx=swims().filter(x=>x.data>=i0&&x.data<=i1).reduce((a,x)=>a+(x.distancia||0),0);
     let rows="";
