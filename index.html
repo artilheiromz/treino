@@ -407,6 +407,8 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 .cargas input::placeholder{color:rgba(255,255,255,.45);font-weight:600}
 .cargas input::-webkit-outer-spin-button,.cargas input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .cargas em{font-style:normal;font-size:12px;color:rgba(255,255,255,.7)}
+.cargas .ci.cr{border-radius:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.cargas .ci.cr input{font-size:15px;padding:7px 0}
 .cargas.cfic{margin:14px auto 0;max-width:320px;text-align:left}
 .envcg{display:block;width:100%;padding:13px 16px;font-weight:700;font-size:16px;margin-top:4px}
 .envcg:disabled{opacity:.45}
@@ -485,7 +487,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.21.0"; // ver CHANGELOG.md
+const VERSAO = "1.22.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -1610,23 +1612,28 @@ function cargasAnt(id,d){ // valores da última vez antes deste dia, para sugeri
 function cargasHTML(d,id,serie){
   const n=nSeries(serie); if(!d||!n||EX[id].cardio) return "";
   const c=(store.get("cargas-"+d)||{})[id]||[], u=unidEx(id), ant=cargasAnt(id,d);
+  const r=(store.get("reps-"+d)||{})[id]||[], alvo=(String(serie).match(/×\s*(\d+)/)||[])[1]||""; // v1.22.0: repetições por série
   return `<div class="cargas" data-cd="${d}" data-cid="${id}">${Array.from({length:n},(_,k)=>{const a=ant[k]??ant[ant.length-1];
-    return `<label><span>Série ${k+1}</span><span class="ci"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-k="${k}" value="${typeof c[k]==="number"?kgF(c[k]):""}" placeholder="${typeof a==="number"?kgF(a):"–"}" aria-label="${esc(EX[id].nome)}, série ${k+1}, em ${u}"><em>${u}</em></span></label>`;}).join("")}</div>`;
+    const rp=u==="kg"?`<span class="ci cr"><input class="rp" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" data-k="${k}" value="${typeof r[k]==="number"?r[k]:""}" placeholder="${alvo||"–"}" aria-label="${esc(EX[id].nome)}, série ${k+1}, repetições"><em>reps</em></span>`:"";
+    return `<label><span>Série ${k+1}</span><span class="ci"><input class="kg" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-k="${k}" value="${typeof c[k]==="number"?kgF(c[k]):""}" placeholder="${typeof a==="number"?kgF(a):"–"}" aria-label="${esc(EX[id].nome)}, série ${k+1}, em ${u}"><em>${u}</em></span>${rp}</label>`;}).join("")}</div>`;
 }
 function ligarCargas(root){
   root.querySelectorAll(".cargas input").forEach(inp=>{ inp.oninput=()=>{
-    const box=inp.closest(".cargas"), d=box.dataset.cd, id=box.dataset.cid, all=store.get("cargas-"+d)||{};
-    const v=[...box.querySelectorAll("input")].map(x=>{const n=parseFloat(String(x.value).replace(",","."));return isFinite(n)?n:null;});
+    const box=inp.closest(".cargas"), d=box.dataset.cd, id=box.dataset.cid, rp=inp.classList.contains("rp");
+    const chave=(rp?"reps-":"cargas-")+d, sel=rp?"input.rp":"input.kg", all=store.get(chave)||{};
+    const v=[...box.querySelectorAll(sel)].map(x=>{const n=rp?parseInt(x.value,10):parseFloat(String(x.value).replace(",","."));return isFinite(n)?n:null;});
     if(v.some(x=>x!==null)) all[id]=v; else delete all[id];
-    store.set("cargas-"+d,all);
-    document.querySelectorAll(`.cargas[data-cd="${d}"][data-cid="${id}"]`).forEach(o=>{ if(o!==box) o.querySelectorAll("input").forEach((x,k)=>{x.value=typeof v[k]==="number"?kgF(v[k]):"";}); });
-    const b=document.getElementById("envCargas"); if(b) b.disabled=!Object.keys(all).length;
+    store.set(chave,all);
+    document.querySelectorAll(`.cargas[data-cd="${d}"][data-cid="${id}"]`).forEach(o=>{ if(o!==box) o.querySelectorAll(sel).forEach((x,k)=>{x.value=typeof v[k]==="number"?(rp?v[k]:kgF(v[k])):"";}); });
+    const b=document.getElementById("envCargas"); if(b) b.disabled=!Object.keys(store.get("cargas-"+d)||{}).length&&!Object.keys(store.get("reps-"+d)||{}).length;
   }; inp.onfocus=()=>inp.select&&inp.select(); });
 }
 function textoCargas(d,g){
-  const c=store.get("cargas-"+d)||{};
-  const lin=g.ex.map(([id])=>id).filter(id=>c[id]&&c[id].some(x=>x!==null)).map(id=>`${EX[id].nome}: ${c[id].map(x=>x===null?"–":kgF(x)).join(" · ")} ${unidEx(id)}`);
-  return `Treino ${g.id} (${g.nome}) · ${longo(d)}\n${lin.join("\n")}`;
+  const c=store.get("cargas-"+d)||{}, r=store.get("reps-"+d)||{}, tem=a=>a&&a.some(x=>x!==null);
+  const lin=g.ex.map(([id])=>id).filter(id=>tem(c[id])||tem(r[id])).map(id=>{ const u=unidEx(id), cc=c[id]||[], rr=r[id]||[], n=Math.max(cc.length,rr.length);
+    const ser=Array.from({length:n},(_,k)=>(typeof cc[k]==="number"?kgF(cc[k])+" "+u:"–")+(typeof rr[k]==="number"?" × "+rr[k]:"")).join(" · ");
+    return `${EX[id].nome}: ${ser}`; });
+  return `Treino ${g.id} (${g.nome}) · ${longo(d)}${Object.keys(r).length?" (carga × repetições)":""}\n${lin.join("\n")}`;
 }
 async function enviarCargas(d,g,btn){ // v1.18.2: copia logo o resumo (a partilha do iPhone não mostrava o Claude)
   const t=textoCargas(d,g), orig=btn.textContent;
@@ -1634,8 +1641,9 @@ async function enviarCargas(d,g,btn){ // v1.18.2: copia logo o resumo (a partilh
   catch(e){ try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e2){ if(e2&&e2.name==="AbortError") return; } prompt("Copia e envia ao Claude:",t); }
   setTimeout(()=>{btn.textContent=orig;},4000);
 }
+const repsTxt=r=>{const v=[].concat(r).filter(x=>typeof x==="number");return !v.length?"":v.every(x=>x===v[0])?v[0]+" repetições por série":"repetições "+v.join(" · ");};
 const volTxt=v=>!v?"–":v>=1000?f1(v/1000)+" t":v+" kg";
-function volumeTreino(a){let v=0;if(!a.ex)return 0;for(const [id,c] of Object.entries(a.ex)){const reps=(a.reps&&a.reps[id])||10;[].concat(c).forEach(k=>{if(typeof k==="number")v+=k*reps;});}return v;}
+function volumeTreino(a){let v=0;if(!a.ex)return 0;for(const [id,c] of Object.entries(a.ex)){const r=a.reps&&a.reps[id];[].concat(c).forEach((k,i)=>{if(typeof k==="number")v+=k*((Array.isArray(r)?r[i]:r)||10);});}return v;}
 
 function exRow(id,serie,i,checks,ver,cd){
   const cg=cd?cargasHTML(cd,id,serie):"";
@@ -1664,7 +1672,7 @@ function resumoGin(t){
       ${f(t.fcMedia?t.fcMedia+(t.fcMax?" / "+t.fcMax:""):null,"Frequência cardíaca média"+(t.fcMax?" / máxima":""))}
       ${f(vol?(vol>=1000?f1(vol/1000)+" t":vol+" kg"):null,"volume levantado")}
     </div>
-    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}${(t.subs&&t.subs[id])||(t.reps&&t.reps[id])?`<span class="muted" style="display:block;font-size:12.5px">${[t.reps&&t.reps[id]?t.reps[id]+" repetições por série":"",t.subs&&t.subs[id]?"feito: "+esc(t.subs[id]):""].filter(Boolean).join(" · ")}</span>`:""}</span><span class="num" style="white-space:nowrap;padding-left:10px">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" "+unidEx(id):""}</span></div>`).join("")}</div>`:""}
+    ${t.ex?`<div class="stack" style="gap:6px">${Object.entries(t.ex).map(([id,c])=>`<div class="spread sm"><span>${esc((EX[id]||{nome:id}).nome)}${(t.subs&&t.subs[id])||(t.reps&&t.reps[id])?`<span class="muted" style="display:block;font-size:12.5px">${[t.reps&&t.reps[id]?repsTxt(t.reps[id]):"",t.subs&&t.subs[id]?"feito: "+esc(t.subs[id]):""].filter(Boolean).join(" · ")}</span>`:""}</span><span class="num" style="white-space:nowrap;padding-left:10px">${[].concat(c).map(k=>typeof k==="number"?kgF(k):k).join(" · ")}${[].concat(c).some(k=>typeof k==="number")?" "+unidEx(id):""}</span></div>`).join("")}</div>`:""}
     ${t.notas?`<div class="ink2">${esc(t.notas)}</div>`:""}</div>`;
 }
 function corpoGin(d,g,passado){
@@ -1681,9 +1689,9 @@ function corpoGin(d,g,passado){
       <label class="chk" for="gpre${i}"><input type="checkbox" id="gpre${i}" data-gpre="${i}" ${pre.includes(i)?"checked":""}><span>${p}</span></label>`).join("")}</div>`;
   h+=`<div class="spread"><h3>1 · Aquecimento</h3><span class="muted sm">8–10 min</span></div>${exRow(g.aquec,"8–10 min, ritmo leve",`<svg viewBox="0 0 24 24" width="18" height="18"><path d="${ICO.flame}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,[],true)}`;
   h+=`<div class="spread"><h3>2 · Exercícios</h3>${ver?"":`<span class="muted sm">Toca no número quando acabares</span>`}</div>
-    ${cd?`<div class="muted sm" style="margin-top:-4px">Escreve a carga de cada série à medida que fazes. Fica guardado neste telemóvel.</div>`:""}
+    ${cd?`<div class="muted sm" style="margin-top:-4px">Escreve a carga e as repetições de cada série à medida que fazes. Fica guardado neste telemóvel.</div>`:""}
     <div class="blocks">${g.ex.map(([id,s],i)=>exRow(id,s,i,checks,ver,cd)).join("")}</div>
-    ${cd?`<button class="linkbtn envcg" id="envCargas" ${Object.keys(store.get("cargas-"+d)||{}).length?"":"disabled"}>Copiar cargas para o Claude</button>`:""}`;
+    ${cd?`<button class="linkbtn envcg" id="envCargas" ${Object.keys(store.get("cargas-"+d)||{}).length||Object.keys(store.get("reps-"+d)||{}).length?"":"disabled"}>Copiar cargas para o Claude</button>`:""}`;
   h+=`<div class="spread"><h3>3 · Alongamento</h3><span class="muted sm">5 min</span></div><div class="pre">${g.along.map((p,i)=>`
       <label class="chk" for="gal${i}"><input type="checkbox" id="gal${i}" data-gal="${i}" ${al.includes(i)?"checked":""} ${ver?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>`;
   if(cd) h+=`<div class="card ink2" style="font-size:15px">No fim, toca em <b>Copiar cargas para o Claude</b>, cola na conversa com o Claude e manda também o print do resumo do Apple Watch.</div>`;

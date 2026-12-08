@@ -7,6 +7,13 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.22.0 — 8 Dez 2026
+**Repetições por série no ginásio**, a pedido do Bruno, para não ter de as escrever no chat:
+- **Duas caixas por série:** uma para o peso e outra para as repetições. Quando a caixa das repetições está vazia, mostra a cinzento o valor do plano (10 ou 12). Fica guardado no telemóvel em `reps-<dia>`, separado das cargas.
+- **"Copiar cargas para o Claude":** o texto passa a mostrar peso × repetições em cada série (ex.: 20 kg × 12 · 25 kg × 12).
+- **Registo:** o campo `reps` aceita uma lista por série. O resumo mostra "12 repetições por série" quando são todas iguais, ou a lista quando mudam. O volume levantado usa as repetições de cada série.
+- **Treino A de 8 Dez registado:** supino reto 20 · 25 · 35 kg, Chest Incline 25 · 30 · 35 e voador 15 · 20 · 25, todos a 12 repetições; Shoulder Press 20 · 20 · 20; elevação lateral 3 · 3 · 3; tríceps 15 · 20 · 20. Falta juntar os dados do relógio.
+
 ## v1.21.0 — 8 Dez 2026
 **Treino A passa a usar as máquinas do ginásio do Bruno (Technogym)**, a pedido dele:
 - **Supino inclinado com barra → Supino inclinado na máquina** (Chest Incline). Era esta a máquina a que se chamava "supino na máquina".
