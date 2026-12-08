@@ -7,6 +7,15 @@ As tags e os Releases são criados automaticamente pelo GitHub (`.github/workflo
 
 Numeração: **X** = mudança grande na app · **Y** = funcionalidade nova · **Z** = correcção ou ajuste pequeno.
 
+## v1.21.0 — 8 Dez 2026
+**Treino A passa a usar as máquinas do ginásio do Bruno (Technogym)**, a pedido dele:
+- **Supino inclinado com barra → Supino inclinado na máquina** (Chest Incline). Era esta a máquina a que se chamava "supino na máquina".
+- **Supino na máquina → Voador na máquina** (Pectoral Machine), em 3 × 12, porque o ginásio não tem Chest Press.
+- **Desenvolvimento na Smith → Desenvolvimento na máquina de ombros** (Shoulder Press).
+- **Fichas novas:** cada exercício novo tem vídeo MoveKit (incline-machine-chest-press, machine-pec-fly, selectorized-overhead-press-machine), como fazer, erros, benefícios e mapa de músculos.
+- **Cargas de 8 Dez já escritas no telemóvel:** passam sozinhas para os exercícios novos. A Chest Incline estava nas caixas do supino na máquina, o voador nas do inclinado e a Shoulder Press nas da Smith.
+- **Registo de 1 Dez corrigido:** o supino na máquina passa a Chest Incline e a Smith passa a Shoulder Press. O supino reto com barra continua no plano.
+
 ## v1.20.0 — 7 Dez 2026
 **Plano de natação, fase 2 · Consistência (9 Dez a 15 Jan, 15 sessões)**, a pedido do Bruno: distâncias moderadas para cumprir e sentir-se bem, em vez de metas altas.
 - **Distâncias:** 700 m nas primeiras semanas, a subir cerca de 50 m por semana até 800–850 m em Janeiro. Ficam abaixo do que o Bruno já fez nos melhores dias (1000 m).

@@ -485,7 +485,7 @@ table.cmp .now{background:rgba(255,255,255,.14)}table.cmp thead .now{border-radi
 
 <script>
 /* ===== DADOS — encriptados em dados.enc.json; actualizados pelo Claude a partir dos prints ===== */
-const VERSAO = "1.20.0"; // ver CHANGELOG.md
+const VERSAO = "1.21.0"; // ver CHANGELOG.md
 let DADOS = null; // carregado de dados.enc.json depois do código de acesso
 
 /* ===== PLANO ===== */
@@ -766,6 +766,15 @@ const EX={
   supinoMaq:{nome:"Supino na máquina",musc:"Peito",sec:"Tríceps e ombros (frente)",equip:"Máquina de peito (sentado)",
     passos:["Ajusta o banco para os punhos ficarem à altura do meio do peito.","Senta-te com as costas bem encostadas.","Empurra os punhos para a frente até esticar os braços.","Volta devagar até sentires o peito a alongar."],
     cuidado:["Ombros para baixo e para trás, longe das orelhas.","A volta é tão importante como a ida: 2 a 3 segundos."]},
+  supinoIncMaq:{nome:"Supino inclinado na máquina",musc:"Peito (parte de cima)",sec:"Ombros (frente) e tríceps",equip:"Máquina de supino inclinado (Incline Chest Press)",
+    passos:["Ajusta o banco para os punhos ficarem à altura da parte de cima do peito.","Senta-te com as costas bem encostadas e os pés no chão.","Empurra os punhos para a frente e para cima até quase esticar os braços.","Volta devagar até sentires o peito a alongar."],
+    cuidado:["Ombros para baixo e para trás, longe das orelhas.","Entrou no lugar do supino inclinado com barra (8 Dez)."]},
+  voador:{nome:"Voador na máquina",musc:"Peito",sec:"Ombros (frente)",equip:"Máquina de peito, voador (Pectoral Machine)",
+    passos:["Ajusta o banco para os cotovelos ficarem mais ou menos à altura dos ombros.","Senta-te com as costas bem encostadas.","Fecha os braços à frente do peito, como num abraço, até as pegas quase se tocarem.","Abre devagar até sentires o peito a alongar."],
+    cuidado:["Cotovelos ligeiramente dobrados e sempre na mesma posição.","Entrou no lugar do supino na máquina (8 Dez): o ginásio não tem Chest Press."]},
+  ombroMaq:{nome:"Desenvolvimento na máquina de ombros",musc:"Ombros",sec:"Tríceps",equip:"Máquina de ombros (Shoulder Press)",
+    passos:["Ajusta o banco para as pegas ficarem à altura dos ombros.","Senta-te com as costas bem encostadas ao encosto.","Empurra as pegas para cima até quase esticar os braços, sem trancar os cotovelos.","Desce devagar até as mãos voltarem à altura dos ombros."],
+    cuidado:["Não arqueies as costas para empurrar.","Entrou no lugar do desenvolvimento na Smith (8 Dez)."]},
   desenvSmith:{nome:"Desenvolvimento na máquina Smith",musc:"Ombros",sec:"Tríceps",equip:"Máquina Smith (barra guiada) e banco com encosto",
     passos:["Põe o banco com encosto vertical por baixo da barra.","Senta-te com as costas encostadas; a barra começa à altura do queixo.","Empurra a barra para cima até quase esticar os braços.","Desce devagar até ao queixo."],
     cuidado:["Não deixes a barra descer atrás da cabeça.","Se os ombros doerem, encurta o movimento."]},
@@ -832,6 +841,15 @@ const EX_MK={
   supinoMaq:{passos:["Ajusta a altura do banco para os punhos ficarem ao meio do peito.","Senta-te com as costas encostadas e os pés assentes à frente do banco.","Agarra os punhos (palmas para dentro ou para baixo, conforme a máquina).","Aperta o abdómen e empurra os punhos para a frente até os braços ficarem quase esticados.","Faz uma pausa curta à frente, a apertar o peito, e volta com controlo.","Pára quando sentires o peito bem esticado à altura do peito e empurra outra vez."],
     erros:["Descolar as costas do encosto para empurrar: perde-se o alongamento do peito.","Trancar os cotovelos com força no fim, em vez de parar um pouco antes.","Empurrar com os ombros encolhidos até às orelhas: força a articulação.","Encurtar a volta e não sentir o peito esticar."],
     benef:["Trabalha peito, tríceps e frente dos ombros num movimento estável, bom para começar.","Permite fazer muitas repetições com segurança, sem precisar de ajuda.","Ensina o movimento de empurrar antes de passar para barra e halteres."]},
+  supinoIncMaq:{passos:["Ajusta o banco para as pegas ficarem à altura da parte de cima do peito, perto das clavículas.","Senta-te bem para trás, com as costas e a cabeça encostadas e os pés assentes no chão.","Agarra as pegas com os punhos direitos e puxa os ombros para baixo e para trás.","Empurra as pegas para a frente e para cima até os braços ficarem quase esticados.","Volta devagar, 2 a 3 segundos, até sentires a parte de cima do peito a alongar.","Repete sem deixar o peso bater na pilha."],
+    erros:["Banco baixo de mais: o esforço vai para os ombros em vez do peito.","Afastar as costas do encosto para empurrar.","Trancar os cotovelos lá em cima.","Deixar os ombros subir em direcção às orelhas."],
+    benef:["Trabalha a parte de cima do peito, que o supino reto trabalha menos.","A máquina guia o movimento, por isso é seguro sem ninguém a ajudar.","Fácil de ajustar o peso e de ir subindo aos poucos."]},
+  voador:{passos:["Ajusta a altura do banco para os cotovelos ficarem à altura dos ombros quando agarras as pegas.","Senta-te bem para trás, com as costas e a cabeça encostadas e os pés no chão.","Agarra as pegas com os cotovelos ligeiramente dobrados e o peito aberto.","Fecha os braços à frente do peito, como num abraço, até as pegas quase se tocarem.","Aperta o peito um instante e abre devagar, 2 a 3 segundos, até sentires o peito a alongar.","Não abras para trás da linha dos ombros, e repete."],
+    erros:["Abrir demasiado para trás: força a frente dos ombros.","Esticar ou dobrar os cotovelos durante o movimento: vira um supino.","Afastar as costas do encosto para ajudar.","Usar peso a mais e fechar aos esticões."],
+    benef:["Trabalha o peito sem os tríceps, por isso completa bem o supino.","Movimento guiado e seguro para quem está a começar.","Ajuda a abrir a postura dos ombros."]},
+  ombroMaq:{passos:["Ajusta a altura do banco: sentado, as pegas devem ficar à altura dos ombros.","Senta-te com as costas bem encostadas e os pés no chão.","Agarra as pegas com as palmas viradas para a frente.","Empurra para cima até os braços ficarem quase esticados, sem trancar os cotovelos.","Desce devagar até as mãos voltarem à altura dos ombros.","Respira: solta o ar a subir e enche a descer."],
+    erros:["Arquear as costas e afastar a lombar do encosto.","Descer depressa e deixar o peso bater.","Trancar os cotovelos lá em cima.","Banco mal ajustado, com as pegas muito acima ou abaixo dos ombros."],
+    benef:["Fortalece os ombros com o movimento guiado, sem barra por cima da cabeça.","Ajuda a postura e a força dos braços no crawl.","Fácil de começar leve e subir aos poucos."]},
   desenvSmith:{passos:["Põe um banco dentro da máquina Smith, centrado por baixo da barra.","Ajusta a barra para ficar à altura do queixo quando estás sentado e põe o peso.","Senta-te direito e agarra a barra por cima, um pouco mais aberta que os ombros.","Solta a barra rodando os ganchos e aperta o abdómen.","Empurra a barra para cima até os cotovelos ficarem quase esticados.","Desce com controlo até a barra chegar ao queixo ou à parte de cima do peito, e repete."],
     erros:["Sentar demasiado à frente ou atrás: obriga os ombros a um caminho que não é o deles.","Fazer a barra saltar em baixo, saltando a parte mais difícil.","Inclinar muito o tronco para trás para levantar mais peso: passa o esforço para o peito e a coluna.","Achar que a força na Smith é igual à força com barra livre: só em parte."],
     benef:["A barra guiada dá equilíbrio, por isso dá para fazer sem ajuda.","Sentado, as pernas não ajudam; o abdómen mantém o tronco direito.","É fácil ir subindo o peso aos poucos."]},
@@ -892,7 +910,7 @@ const EX_MK={
 };
 
 const GINASIO={
-  A:{id:"A",dia:2,nome:"Peito, ombros e tríceps",aquec:"bike",ex:[["supino","3 × 10"],["supinoInc","3 × 10"],["supinoMaq","3 × 10"],["desenvSmith","3 × 10"],["elevLat","3 × 10"],["tricepsPolia","3 × 10"]],
+  A:{id:"A",dia:2,nome:"Peito, ombros e tríceps",aquec:"bike",ex:[["supino","3 × 10"],["supinoIncMaq","3 × 10"],["voador","3 × 12"],["ombroMaq","3 × 10"],["elevLat","3 × 10"],["tricepsPolia","3 × 10"]],
     along:["Peito na parede ou na porta — 30 s cada lado","Ombro: braço cruzado à frente do peito — 30 s cada lado","Tríceps: mão nas costas, por trás da cabeça — 30 s cada lado","Rodar os ombros devagar — 10 vezes"]},
   B:{id:"B",dia:4,nome:"Pernas",aquec:"bike",ex:[["abdutora","3 × 10"],["flexora","3 × 10"],["flexoraDeit","3 × 10"],["extensora","3 × 10"],["legPress","3 × 10"],["panturrilha","3 × 10"]],
     along:["Frente da coxa: em pé, com apoio, puxar o pé atrás — 30 s cada perna","Trás da coxa: sentado no banco, perna esticada — 30 s cada perna","Glúteo: sentado, tornozelo em cima do joelho — 30 s cada lado","Gémeos: mãos na parede, perna atrás esticada — 30 s cada perna"]},
@@ -925,7 +943,7 @@ const META={
   passadeira:{fases:["Ritmo em que consegues falar"],cues:[]}
 };
 Object.keys(META).forEach(k=>Object.assign(ANIM[k],META[k]));
-const MUSC_MAPA={supino:[["peito"],["triceps","ombro"]],supinoInc:[["peito"],["ombro","triceps"]],supinoMaq:[["peito"],["triceps","ombro"]],
+const MUSC_MAPA={supino:[["peito"],["triceps","ombro"]],supinoInc:[["peito"],["ombro","triceps"]],supinoMaq:[["peito"],["triceps","ombro"]],supinoIncMaq:[["peito"],["ombro","triceps"]],voador:[["peito"],["ombro"]],ombroMaq:[["ombro"],["triceps","trapezio"]],
   desenvSmith:[["ombro"],["triceps","trapezio"]],elevLat:[["ombro"],["trapezio"]],tricepsPolia:[["triceps"],[]],abdutora:[["abdutores"],["gluteos"]],
   flexora:[["posterior"],["gemeos"]],stiff:[["posterior","gluteos"],["lombar"]],flexoraDeit:[["posterior"],["gluteos","gemeos"]],extensora:[["quadriceps"],[]],legPress:[["quadriceps","gluteos"],["posterior","gemeos"]],
   panturrilha:[["gemeos"],[]],puxada:[["dorsais"],["biceps","ombroP"]],remadaTri:[["dorsais"],["biceps","trapezio"]],remadaBaixa:[["dorsais","trapezio"],["ombroP","biceps"]],
@@ -1536,7 +1554,10 @@ function desenharGen(id,P,k,det){const R=REAL[id],G=GEN[id],M=MUSC_MAPA[id]||[[]
   if(G.inset)o+=insetPega(G.inset);
   if(det&&R.cues.length)o+=dicas(R);
   return o;}
-ANIM.flexoraDeit=ANIM.flexora;GEN.flexoraDeit=GEN.flexora;META.flexoraDeit=META.flexora; // v1.19.0: desenho de recurso (sem internet) = flexora
+ANIM.flexoraDeit=ANIM.flexora;GEN.flexoraDeit=GEN.flexora;META.flexoraDeit=META.flexora;
+ANIM.supinoIncMaq=ANIM.supinoMaq;GEN.supinoIncMaq=GEN.supinoMaq;META.supinoIncMaq=META.supinoMaq; // v1.21.0
+ANIM.voador=ANIM.supinoMaq;GEN.voador=GEN.supinoMaq;META.voador={...META.supinoMaq,fases:["Fecha os braços","Abre devagar"]};
+ANIM.ombroMaq=ANIM.desenvSmith;GEN.ombroMaq=GEN.desenvSmith;META.ombroMaq={...META.desenvSmith,cues:[["hp","Costas encostadas",-74,-26]]}; // v1.19.0: desenho de recurso (sem internet) = flexora
 Object.keys(GEN).forEach(id=>{const A=ANIM[id];if(!A||REAL[id])return;const G=GEN[id],an={...A,...(G.track?{track:G.track}:{}),...(G.kf?{kf:G.kf,base:G.base}:{}),...(G.baseX?{base:{...A.base,...G.baseX}}:{})};
   const cues=(A.cues||[]).map(c=>c[1]).slice(0,2).map((t,i)=>[t,i?-1:14,314]);
   REAL[id]={gen:1,an,dur:A.dur,r:A.loop?.5:(A.r||.5),forca:A.forca,lado:1,fases:A.fases||[""],cues,draw:(P,k,det)=>desenharGen(id,P,k,det)};});
@@ -1573,6 +1594,12 @@ function historicoEx(id){ // [{data,max}] por ordem; junta as cargas escritas no
 const UNID={prancha:"s",abdominal:"reps"};
 const unidEx=id=>UNID[id]||"kg";
 const nSeries=s=>{const m=String(s||"").match(/^(\d+)\s*×/);return m?+m[1]:0;};
+/* v1.21.0: as cargas escritas a 8 Dez ou depois nas caixas antigas passam para as máquinas novas do Treino A */
+(function migraCargas(){ try{ const MAP={supinoMaq:"supinoIncMaq",supinoInc:"voador",desenvSmith:"ombroMaq"}; // a 8 Dez: Chest Incline nas caixas do supino na máquina, voador nas do inclinado
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k||!/^cargas-\d{4}-\d\d-\d\d$/.test(k)||k.slice(7)<"2026-12-08") continue;
+    const c=JSON.parse(localStorage.getItem(k)||"{}"); let mud=false;
+    const o={...c}; for(const [a,b] of Object.entries(MAP)) if(o[a]&&!o[b]){c[b]=o[a];if(c[a]===o[a])delete c[a];mud=true;}
+    if(mud) localStorage.setItem(k,JSON.stringify(c)); } }catch(e){} })();
 function cargasLocais(){ const r=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&/^cargas-\d{4}-\d\d-\d\d$/.test(k)) r.push([k.slice(7),store.get(k)||{}]); } }catch(e){} return r.sort((a,b)=>a[0]<b[0]?-1:1); }
 function cargasAnt(id,d){ // valores da última vez antes deste dia, para sugerir
   let best=null,bd="";
